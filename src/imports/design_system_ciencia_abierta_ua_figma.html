@@ -1,0 +1,454 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Helvetica Neue', Arial, sans-serif; }
+.ds-page { background: #F5F5F0; padding: 24px; }
+.ds-frame { background: #fff; border: 1px solid #E0DED8; border-radius: 4px; }
+.ds-section { padding: 20px 24px; border-bottom: 1px solid #EBEBEB; }
+.ds-section:last-child { border-bottom: none; }
+.ds-label { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #888780; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.ds-label::after { content: ''; flex: 1; height: 1px; background: #EBEBEB; }
+.swatch { border-radius: 6px; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; min-height: 56px; }
+.swatch-name { font-size: 10px; font-weight: 700; }
+.swatch-hex { font-size: 9px; opacity: 0.75; margin-top: 1px; }
+.type-row { display: flex; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid #F5F5F0; }
+.type-row:last-child { border-bottom: none; }
+.type-meta { font-size: 9px; color: #888780; min-width: 140px; font-family: monospace; }
+.comp-chip { background: #F5F5F0; border: 1px solid #E0DED8; border-radius: 4px; padding: 3px 7px; font-size: 9px; color: #444441; font-family: monospace; }
+.figma-note { background: #FAEEDA; border: 1px solid #FAC775; border-radius: 6px; padding: 10px 12px; font-size: 11px; color: #633806; display: flex; gap: 8px; align-items: flex-start; }
+.grid-col { background: rgba(12,93,197,0.06); border: 1px dashed rgba(12,93,197,0.25); border-radius: 2px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #185FA5; font-weight: 600; }
+.sp-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.sp-block { background: #0C5DC5; border-radius: 2px; width: 100%; }
+.sp-val { font-size: 9px; color: #888780; font-family: monospace; }
+.radius-demo { background: #E6F1FB; border: 1.5px solid #85B7EB; display: flex; align-items: center; justify-content: center; }
+.radius-val { font-size: 9px; color: #185FA5; font-weight: 700; font-family: monospace; }
+.btn-demo { display: inline-flex; align-items: center; gap: 5px; font-family: 'Helvetica Neue', Arial, sans-serif; cursor: pointer; font-weight: 600; }
+.icon-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; border: 0.5px solid #EBEBEB; border-radius: 6px; }
+.icon-cell span { font-size: 8px; color: #888780; text-align: center; }
+.nav-item { font-size: 11px; color: #A8C4E0; cursor: pointer; padding: 0 2px; }
+.nav-item.active { color: #fff; border-bottom: 2px solid #0C5DC5; padding-bottom: 2px; }
+.state-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+</style>
+
+<div class="ds-page">
+
+  <!-- HEADER SISTEMA -->
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:8px;">
+    <div>
+      <div style="font-size:18px; font-weight:700; color:#03254C;">Design System — Ciencia Abierta UA</div>
+      <div style="font-size:11px; color:#888780; margin-top:2px;">Basado en Manual Normas Gráficas · Universidad de Antofagasta · v1.0</div>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <span class="comp-chip">Figma Variables</span>
+      <span class="comp-chip">Components</span>
+      <span class="comp-chip">Auto Layout</span>
+      <span class="comp-chip">Styles</span>
+    </div>
+  </div>
+
+  <div class="ds-frame">
+
+    <!-- ══ 1. PALETA DE COLOR ══ -->
+    <div class="ds-section">
+      <div class="ds-label">01 — Paleta de color (Figma Color Styles)</div>
+
+      <!-- Primarios UA -->
+      <div style="font-size:10px; font-weight:700; color:#444441; margin-bottom:8px;">Primarios UA — Pantone 2935 C familia</div>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:16px;">
+        <div class="swatch" style="background:#03254C; min-height:64px;">
+          <div class="swatch-name" style="color:#A8C4E0;">UA Dark</div>
+          <div class="swatch-hex" style="color:#A8C4E0;">#03254C</div>
+        </div>
+        <div class="swatch" style="background:#0C5DC5; min-height:64px;">
+          <div class="swatch-name" style="color:#fff;">UA Blue</div>
+          <div class="swatch-hex" style="color:rgba(255,255,255,0.7);">#0C5DC5 · P2935C</div>
+        </div>
+        <div class="swatch" style="background:#185FA5; min-height:64px;">
+          <div class="swatch-name" style="color:#fff;">UA Blue Mid</div>
+          <div class="swatch-hex" style="color:rgba(255,255,255,0.7);">#185FA5</div>
+        </div>
+        <div class="swatch" style="background:#4A8FE8; min-height:64px;">
+          <div class="swatch-name" style="color:#03254C;">UA Blue Light</div>
+          <div class="swatch-hex" style="color:#03254C;">#4A8FE8</div>
+        </div>
+        <div class="swatch" style="background:#E6F1FB; min-height:64px; border:1px solid #B5D4F4;">
+          <div class="swatch-name" style="color:#0C447C;">UA Blue Tint</div>
+          <div class="swatch-hex" style="color:#185FA5;">#E6F1FB</div>
+        </div>
+      </div>
+
+      <!-- Neutros -->
+      <div style="font-size:10px; font-weight:700; color:#444441; margin-bottom:8px;">Neutros</div>
+      <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-bottom:16px;">
+        <div class="swatch" style="background:#FFFFFF; border:1px solid #E0DED8; min-height:44px;">
+          <div class="swatch-name" style="color:#444441; font-size:9px;">White</div>
+          <div class="swatch-hex" style="color:#888780; font-size:8px;">#FFFFFF</div>
+        </div>
+        <div class="swatch" style="background:#F5F5F0; border:1px solid #E0DED8; min-height:44px;">
+          <div class="swatch-name" style="color:#444441; font-size:9px;">Surface</div>
+          <div class="swatch-hex" style="color:#888780; font-size:8px;">#F5F5F0</div>
+        </div>
+        <div class="swatch" style="background:#E0DED8; min-height:44px;">
+          <div class="swatch-name" style="color:#444441; font-size:9px;">Border</div>
+          <div class="swatch-hex" style="color:#5F5E5A; font-size:8px;">#E0DED8</div>
+        </div>
+        <div class="swatch" style="background:#B4B2A9; min-height:44px;">
+          <div class="swatch-name" style="color:#fff; font-size:9px;">Gray Mid</div>
+          <div class="swatch-hex" style="color:rgba(255,255,255,0.7); font-size:8px;">#B4B2A9</div>
+        </div>
+        <div class="swatch" style="background:#444441; min-height:44px;">
+          <div class="swatch-name" style="color:#fff; font-size:9px;">Gray Dark</div>
+          <div class="swatch-hex" style="color:rgba(255,255,255,0.7); font-size:8px;">#444441</div>
+        </div>
+        <div class="swatch" style="background:#1A1A18; min-height:44px;">
+          <div class="swatch-name" style="color:#fff; font-size:9px;">Text</div>
+          <div class="swatch-hex" style="color:rgba(255,255,255,0.5); font-size:8px;">#1A1A18</div>
+        </div>
+      </div>
+
+      <!-- Rutas publicación -->
+      <div style="font-size:10px; font-weight:700; color:#444441; margin-bottom:8px;">Colores semánticos — Rutas de publicación</div>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:6px;">
+        <div class="swatch" style="background:#888780; min-height:40px;">
+          <div class="swatch-name" style="color:#fff; font-size:9px;">Bronce</div>
+          <div class="swatch-hex" style="color:rgba(255,255,255,0.7); font-size:8px;">#888780</div>
+        </div>
+        <div class="swatch" style="background:#3B6D11; min-height:40px;">
+          <div class="swatch-name" style="color:#fff; font-size:9px;">Verde</div>
+          <div class="swatch-hex" style="color:rgba(255,255,255,0.7); font-size:8px;">#3B6D11</div>
+        </div>
+        <div class="swatch" style="background:#BA7517; min-height:40px;">
+          <div class="swatch-name" style="color:#fff; font-size:9px;">Dorada</div>
+          <div class="swatch-hex" style="color:rgba(255,255,255,0.7); font-size:8px;">#BA7517</div>
+        </div>
+        <div class="swatch" style="background:#993556; min-height:40px;">
+          <div class="swatch-name" style="color:#fff; font-size:9px;">Híbrida</div>
+          <div class="swatch-hex" style="color:rgba(255,255,255,0.7); font-size:8px;">#993556</div>
+        </div>
+        <div class="swatch" style="background:#0F6E56; min-height:40px;">
+          <div class="swatch-name" style="color:#fff; font-size:9px;">Diamante</div>
+          <div class="swatch-hex" style="color:rgba(255,255,255,0.7); font-size:8px;">#0F6E56</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 2. TIPOGRAFÍA ══ -->
+    <div class="ds-section">
+      <div class="ds-label">02 — Tipografía (Figma Text Styles)</div>
+      <div class="figma-note" style="margin-bottom:16px;">
+        <i class="ti ti-info-circle" style="font-size:14px; flex-shrink:0; margin-top:1px;" aria-hidden="true"></i>
+        <div><strong>Fuente corporativa:</strong> Helvetica Rounded (marca UA). Sustituto web: <strong>Nunito</strong> (Google Fonts, curvas redondeadas similares). Cuerpo de texto y UI: <strong>Helvetica Neue / Inter</strong>.</div>
+      </div>
+      <div style="border: 1px solid #EBEBEB; border-radius: 8px; overflow: hidden;">
+        <div style="background:#F5F5F0; padding:6px 12px; display:grid; grid-template-columns:160px 1fr 80px 60px; gap:8px;">
+          <div style="font-size:9px; font-weight:700; color:#888780; text-transform:uppercase;">Estilo</div>
+          <div style="font-size:9px; font-weight:700; color:#888780; text-transform:uppercase;">Muestra</div>
+          <div style="font-size:9px; font-weight:700; color:#888780; text-transform:uppercase;">Specs</div>
+          <div style="font-size:9px; font-weight:700; color:#888780; text-transform:uppercase;">Uso</div>
+        </div>
+        <div style="padding:4px 0;">
+          <div class="type-row" style="padding:10px 12px; gap:0;">
+            <div style="min-width:160px; font-size:9px; color:#888780; font-family:monospace;">H1 / Hero Title</div>
+            <div style="flex:1; font-size:26px; font-weight:700; color:#03254C; line-height:1.2; font-family:'Helvetica Neue',Arial,sans-serif;">Ciencia Abierta UA</div>
+            <div style="min-width:80px; font-size:9px; color:#888780; font-family:monospace; line-height:1.6;">26px · 700<br>LH 1.2</div>
+            <div style="min-width:60px; font-size:9px; color:#0C5DC5;">Hero</div>
+          </div>
+          <div class="type-row" style="padding:10px 12px; gap:0; background:#FAFAF8;">
+            <div style="min-width:160px; font-size:9px; color:#888780; font-family:monospace;">H2 / Section Title</div>
+            <div style="flex:1; font-size:18px; font-weight:700; color:#03254C; font-family:'Helvetica Neue',Arial,sans-serif;">¿Qué es la Ciencia Abierta?</div>
+            <div style="min-width:80px; font-size:9px; color:#888780; font-family:monospace; line-height:1.6;">18px · 700<br>LH 1.3</div>
+            <div style="min-width:60px; font-size:9px; color:#0C5DC5;">Sección</div>
+          </div>
+          <div class="type-row" style="padding:10px 12px; gap:0;">
+            <div style="min-width:160px; font-size:9px; color:#888780; font-family:monospace;">H3 / Card Title</div>
+            <div style="flex:1; font-size:14px; font-weight:700; color:#03254C; font-family:'Helvetica Neue',Arial,sans-serif;">Repositorio institucional</div>
+            <div style="min-width:80px; font-size:9px; color:#888780; font-family:monospace; line-height:1.6;">14px · 700<br>LH 1.4</div>
+            <div style="min-width:60px; font-size:9px; color:#0C5DC5;">Card</div>
+          </div>
+          <div class="type-row" style="padding:10px 12px; gap:0; background:#FAFAF8;">
+            <div style="min-width:160px; font-size:9px; color:#888780; font-family:monospace;">Body / Regular</div>
+            <div style="flex:1; font-size:13px; font-weight:400; color:#444441; line-height:1.7; font-family:'Helvetica Neue',Arial,sans-serif;">La Ciencia Abierta es el movimiento que busca la apertura de la investigación científica para beneficio de la sociedad.</div>
+            <div style="min-width:80px; font-size:9px; color:#888780; font-family:monospace; line-height:1.6;">13px · 400<br>LH 1.7</div>
+            <div style="min-width:60px; font-size:9px; color:#0C5DC5;">Cuerpo</div>
+          </div>
+          <div class="type-row" style="padding:10px 12px; gap:0;">
+            <div style="min-width:160px; font-size:9px; color:#888780; font-family:monospace;">Body / Small</div>
+            <div style="flex:1; font-size:11px; font-weight:400; color:#5F5E5A; line-height:1.65; font-family:'Helvetica Neue',Arial,sans-serif;">Apoyo en la gestión, indexación y visibilidad de las revistas de la UA.</div>
+            <div style="min-width:80px; font-size:9px; color:#888780; font-family:monospace; line-height:1.6;">11px · 400<br>LH 1.65</div>
+            <div style="min-width:60px; font-size:9px; color:#0C5DC5;">Descripción</div>
+          </div>
+          <div class="type-row" style="padding:10px 12px; gap:0; background:#FAFAF8;">
+            <div style="min-width:160px; font-size:9px; color:#888780; font-family:monospace;">Label / Tag</div>
+            <div style="flex:1; font-size:10px; font-weight:700; color:#0C447C; letter-spacing:0.5px; text-transform:uppercase; font-family:'Helvetica Neue',Arial,sans-serif;">ACCESO ABIERTO</div>
+            <div style="min-width:80px; font-size:9px; color:#888780; font-family:monospace; line-height:1.6;">10px · 700<br>UC · LS 0.5</div>
+            <div style="min-width:60px; font-size:9px; color:#0C5DC5;">Badge</div>
+          </div>
+          <div class="type-row" style="padding:10px 12px; gap:0;">
+            <div style="min-width:160px; font-size:9px; color:#888780; font-family:monospace;">Caption / Meta</div>
+            <div style="flex:1; font-size:10px; font-weight:400; color:#888780; font-family:'Helvetica Neue',Arial,sans-serif;">21 oct 2024 · Biblioteca UA · 4 min</div>
+            <div style="min-width:80px; font-size:9px; color:#888780; font-family:monospace; line-height:1.6;">10px · 400<br>LH 1.5</div>
+            <div style="min-width:60px; font-size:9px; color:#0C5DC5;">Meta info</div>
+          </div>
+          <div class="type-row" style="padding:10px 12px; gap:0; background:#FAFAF8;">
+            <div style="min-width:160px; font-size:9px; color:#888780; font-family:monospace;">Nav Item</div>
+            <div style="flex:1; font-size:12px; font-weight:500; color:#03254C; font-family:'Helvetica Neue',Arial,sans-serif;">¿Quiénes somos?</div>
+            <div style="min-width:80px; font-size:9px; color:#888780; font-family:monospace; line-height:1.6;">12px · 500<br>LH 1.0</div>
+            <div style="min-width:60px; font-size:9px; color:#0C5DC5;">Navbar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 3. ESPACIADO ══ -->
+    <div class="ds-section">
+      <div class="ds-label">03 — Sistema de espaciado · Base 4px (Figma Spacing Variables)</div>
+      <div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
+        <div class="sp-box" style="width:28px;"><div class="sp-block" style="height:4px;"></div><div class="sp-val">4</div><div style="font-size:8px;color:#B4B2A9;">xs</div></div>
+        <div class="sp-box" style="width:28px;"><div class="sp-block" style="height:8px;"></div><div class="sp-val">8</div><div style="font-size:8px;color:#B4B2A9;">sm</div></div>
+        <div class="sp-box" style="width:28px;"><div class="sp-block" style="height:12px;"></div><div class="sp-val">12</div><div style="font-size:8px;color:#B4B2A9;">md</div></div>
+        <div class="sp-box" style="width:28px;"><div class="sp-block" style="height:16px;"></div><div class="sp-val">16</div><div style="font-size:8px;color:#B4B2A9;">lg</div></div>
+        <div class="sp-box" style="width:28px;"><div class="sp-block" style="height:24px;"></div><div class="sp-val">24</div><div style="font-size:8px;color:#B4B2A9;">xl</div></div>
+        <div class="sp-box" style="width:28px;"><div class="sp-block" style="height:32px;"></div><div class="sp-val">32</div><div style="font-size:8px;color:#B4B2A9;">2xl</div></div>
+        <div class="sp-box" style="width:28px;"><div class="sp-block" style="height:48px;"></div><div class="sp-val">48</div><div style="font-size:8px;color:#B4B2A9;">3xl</div></div>
+        <div class="sp-box" style="width:28px;"><div class="sp-block" style="height:64px;"></div><div class="sp-val">64</div><div style="font-size:8px;color:#B4B2A9;">4xl</div></div>
+        <div style="flex:1; background:#F5F5F0; border-radius:6px; padding:10px 12px; margin-left:8px;">
+          <div style="font-size:10px; font-weight:700; color:#444441; margin-bottom:6px;">Padding de secciones</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:10px; color:#5F5E5A;">
+            <div>Sección vertical: <span style="color:#0C5DC5; font-weight:600; font-family:monospace;">48px T/B</span></div>
+            <div>Sección horizontal: <span style="color:#0C5DC5; font-weight:600; font-family:monospace;">24px L/R</span></div>
+            <div>Card interno: <span style="color:#0C5DC5; font-weight:600; font-family:monospace;">16–20px</span></div>
+            <div>Gap de grilla: <span style="color:#0C5DC5; font-weight:600; font-family:monospace;">12–16px</span></div>
+            <div>Navbar altura: <span style="color:#0C5DC5; font-weight:600; font-family:monospace;">52px</span></div>
+            <div>Footer padding: <span style="color:#0C5DC5; font-weight:600; font-family:monospace;">24px</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 4. GRILLA Y BORDER RADIUS ══ -->
+    <div class="ds-section">
+      <div class="ds-label">04 — Grilla · 1280px max-width · 12 columnas (Figma Layout Grid)</div>
+      <div style="display:grid; grid-template-columns:repeat(12,1fr); gap:4px; margin-bottom:12px;">
+        <div class="grid-col">1</div><div class="grid-col">2</div><div class="grid-col">3</div>
+        <div class="grid-col">4</div><div class="grid-col">5</div><div class="grid-col">6</div>
+        <div class="grid-col">7</div><div class="grid-col">8</div><div class="grid-col">9</div>
+        <div class="grid-col">10</div><div class="grid-col">11</div><div class="grid-col">12</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+        <div style="background:#E6F1FB; border:1px dashed #4A8FE8; border-radius:3px; padding:5px 10px; font-size:10px; color:#0C447C;">12col = full width</div>
+        <div style="background:#E6F1FB; border:1px dashed #4A8FE8; border-radius:3px; padding:5px 10px; font-size:10px; color:#0C447C;">8+4 = hero / sidebar</div>
+        <div style="background:#E6F1FB; border:1px dashed #4A8FE8; border-radius:3px; padding:5px 10px; font-size:10px; color:#0C447C;">6+6 = 2 columnas</div>
+        <div style="background:#E6F1FB; border:1px dashed #4A8FE8; border-radius:3px; padding:5px 10px; font-size:10px; color:#0C447C;">4+4+4 = 3 columnas</div>
+        <div style="background:#E6F1FB; border:1px dashed #4A8FE8; border-radius:3px; padding:5px 10px; font-size:10px; color:#0C447C;">3×4 = FAIR / 5 rutas</div>
+        <div style="background:#E6F1FB; border:1px dashed #4A8FE8; border-radius:3px; padding:5px 10px; font-size:10px; color:#0C447C;">Gutter: 24px · Margin: 80px</div>
+      </div>
+      <div class="ds-label">Border radius tokens</div>
+      <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <div class="radius-demo" style="width:40px; height:40px; border-radius:4px;"><div class="radius-val">4</div></div>
+          <div style="font-size:9px; color:#888780; font-family:monospace;">sm · Tags</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <div class="radius-demo" style="width:40px; height:40px; border-radius:8px;"><div class="radius-val">8</div></div>
+          <div style="font-size:9px; color:#888780; font-family:monospace;">md · Íconos</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <div class="radius-demo" style="width:40px; height:40px; border-radius:10px;"><div class="radius-val">10</div></div>
+          <div style="font-size:9px; color:#888780; font-family:monospace;">lg · Cards</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <div class="radius-demo" style="width:40px; height:40px; border-radius:6px;"><div class="radius-val">6</div></div>
+          <div style="font-size:9px; color:#888780; font-family:monospace;">btn · Botones</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <div class="radius-demo" style="width:40px; height:40px; border-radius:20px;"><div class="radius-val">pill</div></div>
+          <div style="font-size:9px; color:#888780; font-family:monospace;">99px · Pills</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 5. COMPONENTES ══ -->
+    <div class="ds-section">
+      <div class="ds-label">05 — Componentes UI (Figma Components con variants)</div>
+
+      <!-- Botones -->
+      <div style="font-size:10px; font-weight:700; color:#444441; margin-bottom:10px;">Botones — 4 variantes</div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:16px; padding:16px; background:#F5F5F0; border-radius:8px;">
+        <button class="btn-demo" style="background:#0C5DC5; color:#fff; border:none; border-radius:6px; padding:10px 20px; font-size:12px;">
+          <i class="ti ti-compass" style="font-size:13px;" aria-hidden="true"></i> Primary
+        </button>
+        <button class="btn-demo" style="background:transparent; color:#0C5DC5; border:1.5px solid #0C5DC5; border-radius:6px; padding:9px 18px; font-size:12px;">
+          <i class="ti ti-arrow-right" style="font-size:13px;" aria-hidden="true"></i> Secondary
+        </button>
+        <button class="btn-demo" style="background:#03254C; color:#fff; border:none; border-radius:6px; padding:10px 20px; font-size:12px;">
+          <i class="ti ti-users" style="font-size:13px;" aria-hidden="true"></i> Dark
+        </button>
+        <button class="btn-demo" style="background:rgba(255,255,255,0.12); color:#03254C; border:1px solid #B4B2A9; border-radius:6px; padding:9px 18px; font-size:12px;">Ghost</button>
+        <button class="btn-demo" style="background:#0C5DC5; color:#fff; border:none; border-radius:6px; padding:7px 14px; font-size:11px;">SM Primary</button>
+        <button class="btn-demo" style="background:transparent; color:#0C5DC5; border:1px solid #0C5DC5; border-radius:6px; padding:6px 12px; font-size:11px;">SM Secondary</button>
+      </div>
+
+      <!-- Tags / Badges -->
+      <div style="font-size:10px; font-weight:700; color:#444441; margin-bottom:10px;">Tags / Badges — por categoría</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;">
+        <span style="background:#E6F1FB; color:#0C447C; font-size:10px; font-weight:700; padding:3px 9px; border-radius:4px; text-transform:uppercase; letter-spacing:0.4px;">Acceso Abierto</span>
+        <span style="background:#E1F5EE; color:#085041; font-size:10px; font-weight:700; padding:3px 9px; border-radius:4px; text-transform:uppercase; letter-spacing:0.4px;">Datos Abiertos</span>
+        <span style="background:#FAEEDA; color:#633806; font-size:10px; font-weight:700; padding:3px 9px; border-radius:4px; text-transform:uppercase; letter-spacing:0.4px;">Evento</span>
+        <span style="background:#EEEDFE; color:#3C3489; font-size:10px; font-weight:700; padding:3px 9px; border-radius:4px; text-transform:uppercase; letter-spacing:0.4px;">Repositorio</span>
+        <span style="background:#FBEAF0; color:#72243E; font-size:10px; font-weight:700; padding:3px 9px; border-radius:4px; text-transform:uppercase; letter-spacing:0.4px;">ORCID</span>
+        <span style="background:#FAECE7; color:#712B13; font-size:10px; font-weight:700; padding:3px 9px; border-radius:4px; text-transform:uppercase; letter-spacing:0.4px;">Política ANID</span>
+      </div>
+
+      <!-- Navbar -->
+      <div style="font-size:10px; font-weight:700; color:#444441; margin-bottom:10px;">Navbar component</div>
+      <div style="background:#03254C; padding:0 16px; height:52px; display:flex; align-items:center; justify-content:space-between; border-radius:8px; margin-bottom:16px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:30px; height:30px; background:#0C5DC5; border:1.5px solid #4A8FE8; border-radius:4px; display:flex; align-items:center; justify-content:center;">
+            <span style="color:#fff; font-size:10px; font-weight:700;">UA</span>
+          </div>
+          <div style="color:#fff; font-size:10px; font-weight:700; letter-spacing:0.5px;">CIENCIA ABIERTA<br><span style="color:#A8C4E0; font-size:8px; font-weight:400;">Universidad de Antofagasta</span></div>
+        </div>
+        <div style="display:flex; gap:14px; align-items:center;">
+          <span class="nav-item active">Inicio</span>
+          <span class="nav-item">¿Quiénes somos? ↓</span>
+          <span class="nav-item">Repositorios ↓</span>
+          <span class="nav-item">Herramientas</span>
+          <span class="nav-item">Noticias</span>
+          <span class="nav-item">Conoce tu investigador</span>
+        </div>
+      </div>
+
+      <!-- Section accent line -->
+      <div style="font-size:10px; font-weight:700; color:#444441; margin-bottom:10px;">Section accent — patrón de cabecera de sección</div>
+      <div style="display:flex; gap:24px; margin-bottom:16px; flex-wrap:wrap;">
+        <div style="padding:12px 16px; background:#F5F5F0; border-radius:8px; flex:1; min-width:160px;">
+          <div style="width:32px; height:3px; background:#0C5DC5; border-radius:2px; margin-bottom:8px;"></div>
+          <div style="font-size:13px; font-weight:700; color:#03254C; margin-bottom:2px;">Título de sección</div>
+          <div style="font-size:11px; color:#888780;">Subtítulo descriptivo corto</div>
+        </div>
+        <div style="padding:12px 16px; background:#03254C; border-radius:8px; flex:1; min-width:160px;">
+          <div style="width:32px; height:3px; background:#4A8FE8; border-radius:2px; margin-bottom:8px;"></div>
+          <div style="font-size:13px; font-weight:700; color:#fff; margin-bottom:2px;">Título en dark</div>
+          <div style="font-size:11px; color:#A8C4E0;">Subtítulo en dark bg</div>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div style="font-size:10px; font-weight:700; color:#444441; margin-bottom:10px;">Card variants</div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px;">
+        <div style="border:0.5px solid #E0DED8; border-radius:10px; overflow:hidden; background:#fff;">
+          <div style="background:#0C5DC5; height:64px; display:flex; align-items:center; justify-content:center; font-size:9px; color:rgba(255,255,255,0.5); font-weight:600;">THUMBNAIL 16:9</div>
+          <div style="padding:12px;">
+            <div style="font-size:9px; font-weight:700; color:#0C447C; text-transform:uppercase; letter-spacing:0.4px; background:#E6F1FB; display:inline-block; padding:2px 6px; border-radius:3px; margin-bottom:6px;">Tag</div>
+            <div style="font-size:12px; font-weight:700; color:#03254C; margin-bottom:4px; line-height:1.35;">Título de card noticia</div>
+            <div style="font-size:10px; color:#888780;">Extracto descriptivo breve del contenido.</div>
+            <div style="font-size:10px; color:#0C5DC5; margin-top:8px; display:flex; align-items:center; gap:3px; font-weight:600;">Leer <i class="ti ti-arrow-right" style="font-size:10px;" aria-hidden="true"></i></div>
+          </div>
+        </div>
+        <div style="border:0.5px solid #E0DED8; border-radius:10px; padding:16px; background:#fff;">
+          <div style="width:36px; height:36px; background:#E6F1FB; border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
+            <i class="ti ti-database" style="color:#0C5DC5; font-size:18px;" aria-hidden="true"></i>
+          </div>
+          <div style="font-size:12px; font-weight:700; color:#03254C; margin-bottom:4px;">Card herramienta</div>
+          <div style="font-size:10px; color:#5F5E5A; line-height:1.55;">Descripción breve del recurso o herramienta disponible.</div>
+          <div style="font-size:10px; color:#0C5DC5; margin-top:8px; font-weight:600; display:flex; align-items:center; gap:3px;">Acceder <i class="ti ti-external-link" style="font-size:10px;" aria-hidden="true"></i></div>
+        </div>
+        <div style="border:0.5px solid #E0DED8; border-radius:10px; overflow:hidden; background:#fff; display:flex; gap:0; flex-direction:column;">
+          <div style="background:#0C5DC5; height:40px; display:flex; align-items:center; justify-content:center; font-size:9px; color:rgba(255,255,255,0.5); font-weight:600;">FOTO 1:1</div>
+          <div style="padding:10px;">
+            <div style="font-size:11px; font-weight:700; color:#03254C; margin-bottom:2px;">Dr. Nombre Apellido</div>
+            <div style="font-size:10px; color:#888780; margin-bottom:4px;">Facultad de Ciencias Básicas</div>
+            <div style="font-size:10px; color:#0C5DC5; display:flex; align-items:center; gap:3px;"><i class="ti ti-id-badge" style="font-size:10px;" aria-hidden="true"></i> ORCID</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAIR cards -->
+      <div style="font-size:10px; font-weight:700; color:#444441; margin-bottom:10px;">FAIR card — sobre fondo dark</div>
+      <div style="background:#03254C; padding:14px; border-radius:10px; display:grid; grid-template-columns:repeat(4,1fr); gap:10px;">
+        <div style="background:rgba(255,255,255,0.07); border:0.5px solid rgba(255,255,255,0.15); border-radius:8px; border-top:3px solid #378ADD; padding:12px;">
+          <div style="width:32px; height:32px; background:#0C5DC5; border-radius:6px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;"><i class="ti ti-search" style="color:#fff; font-size:16px;" aria-hidden="true"></i></div>
+          <div style="color:#fff; font-size:14px; font-weight:700; margin-bottom:1px;">F</div>
+          <div style="color:#4A8FE8; font-size:10px; font-weight:600; margin-bottom:5px;">Encontrable</div>
+          <div style="color:#A8C4E0; font-size:9px; line-height:1.55;">Metadatos ricos y persistentes para localización.</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.07); border:0.5px solid rgba(255,255,255,0.15); border-radius:8px; border-top:3px solid #1D9E75; padding:12px;">
+          <div style="width:32px; height:32px; background:#0F6E56; border-radius:6px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;"><i class="ti ti-lock-open" style="color:#fff; font-size:16px;" aria-hidden="true"></i></div>
+          <div style="color:#fff; font-size:14px; font-weight:700; margin-bottom:1px;">A</div>
+          <div style="color:#5DCAA5; font-size:10px; font-weight:600; margin-bottom:5px;">Accesible</div>
+          <div style="color:#A8C4E0; font-size:9px; line-height:1.55;">Recuperable mediante protocolos abiertos.</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.07); border:0.5px solid rgba(255,255,255,0.15); border-radius:8px; border-top:3px solid #BA7517; padding:12px;">
+          <div style="width:32px; height:32px; background:#854F0B; border-radius:6px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;"><i class="ti ti-settings-2" style="color:#fff; font-size:16px;" aria-hidden="true"></i></div>
+          <div style="color:#fff; font-size:14px; font-weight:700; margin-bottom:1px;">I</div>
+          <div style="color:#EF9F27; font-size:10px; font-weight:600; margin-bottom:5px;">Interoperable</div>
+          <div style="color:#A8C4E0; font-size:9px; line-height:1.55;">Compatible con distintos sistemas y flujos.</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.07); border:0.5px solid rgba(255,255,255,0.15); border-radius:8px; border-top:3px solid #534AB7; padding:12px;">
+          <div style="width:32px; height:32px; background:#3C3489; border-radius:6px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;"><i class="ti ti-recycle" style="color:#fff; font-size:16px;" aria-hidden="true"></i></div>
+          <div style="color:#fff; font-size:14px; font-weight:700; margin-bottom:1px;">R</div>
+          <div style="color:#AFA9EC; font-size:10px; font-weight:600; margin-bottom:5px;">Reutilizable</div>
+          <div style="color:#A8C4E0; font-size:9px; line-height:1.55;">Datos bien descritos para replicación.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 6. ÍCONOS ══ -->
+    <div class="ds-section">
+      <div class="ds-label">06 — Set de íconos — Tabler Icons Outline (Figma plugin: Iconify)</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <div class="icon-cell"><i class="ti ti-search" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>search</span></div>
+        <div class="icon-cell"><i class="ti ti-lock-open" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>lock-open</span></div>
+        <div class="icon-cell"><i class="ti ti-settings-2" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>settings-2</span></div>
+        <div class="icon-cell"><i class="ti ti-recycle" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>recycle</span></div>
+        <div class="icon-cell"><i class="ti ti-database" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>database</span></div>
+        <div class="icon-cell"><i class="ti ti-book" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>book</span></div>
+        <div class="icon-cell"><i class="ti ti-id-badge" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>id-badge</span></div>
+        <div class="icon-cell"><i class="ti ti-license" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>license</span></div>
+        <div class="icon-cell"><i class="ti ti-newspaper" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>newspaper</span></div>
+        <div class="icon-cell"><i class="ti ti-users" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>users</span></div>
+        <div class="icon-cell"><i class="ti ti-target" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>target</span></div>
+        <div class="icon-cell"><i class="ti ti-eye" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>eye</span></div>
+        <div class="icon-cell"><i class="ti ti-chart-bar" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>chart-bar</span></div>
+        <div class="icon-cell"><i class="ti ti-building-bank" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>building-bank</span></div>
+        <div class="icon-cell"><i class="ti ti-share" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>share</span></div>
+        <div class="icon-cell"><i class="ti ti-world" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>world</span></div>
+        <div class="icon-cell"><i class="ti ti-mail" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>mail</span></div>
+        <div class="icon-cell"><i class="ti ti-calendar" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>calendar</span></div>
+        <div class="icon-cell"><i class="ti ti-arrow-right" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>arrow-right</span></div>
+        <div class="icon-cell"><i class="ti ti-external-link" style="color:#0C5DC5; font-size:20px;" aria-hidden="true"></i><span>external-link</span></div>
+      </div>
+    </div>
+
+    <!-- ══ 7. ESTRUCTURA FIGMA ══ -->
+    <div class="ds-section">
+      <div class="ds-label">07 — Estructura recomendada del archivo Figma</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div style="background:#F5F5F0; border-radius:8px; padding:12px;">
+          <div style="font-size:10px; font-weight:700; color:#03254C; margin-bottom:8px; display:flex; align-items:center; gap:5px;"><i class="ti ti-layout" style="font-size:13px;" aria-hidden="true"></i> Páginas del archivo</div>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:#444441;"><span style="width:16px; height:16px; background:#0C5DC5; border-radius:3px; display:flex; align-items:center; justify-content:center;"><span style="color:#fff; font-size:7px; font-weight:700;">1</span></span>🎨 Design System</div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:#444441;"><span style="width:16px; height:16px; background:#185FA5; border-radius:3px; display:flex; align-items:center; justify-content:center;"><span style="color:#fff; font-size:7px; font-weight:700;">2</span></span>🏠 Landing — Inicio</div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:#444441;"><span style="width:16px; height:16px; background:#185FA5; border-radius:3px; display:flex; align-items:center; justify-content:center;"><span style="color:#fff; font-size:7px; font-weight:700;">3</span></span>📰 Noticias</div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:#444441;"><span style="width:16px; height:16px; background:#185FA5; border-radius:3px; display:flex; align-items:center; justify-content:center;"><span style="color:#fff; font-size:7px; font-weight:700;">4</span></span>👥 Investigadores</div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:#444441;"><span style="width:16px; height:16px; background:#185FA5; border-radius:3px; display:flex; align-items:center; justify-content:center;"><span style="color:#fff; font-size:7px; font-weight:700;">5</span></span>📁 Repositorios</div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:#888780;"><span style="width:16px; height:16px; background:#B4B2A9; border-radius:3px; display:flex; align-items:center; justify-content:center;"><span style="color:#fff; font-size:7px; font-weight:700;">6</span></span>🧩 Components</div>
+          </div>
+        </div>
+        <div style="background:#F5F5F0; border-radius:8px; padding:12px;">
+          <div style="font-size:10px; font-weight:700; color:#03254C; margin-bottom:8px; display:flex; align-items:center; gap:5px;"><i class="ti ti-settings" style="font-size:13px;" aria-hidden="true"></i> Config. del canvas</div>
+          <div style="display:flex; flex-direction:column; gap:5px; font-size:10px; color:#444441;">
+            <div style="display:flex; justify-content:space-between;"><span style="color:#888780;">Frame desktop</span><span style="font-family:monospace; color:#0C5DC5;">1440 × auto</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:#888780;">Frame mobile</span><span style="font-family:monospace; color:#0C5DC5;">390 × auto</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:#888780;">Max content width</span><span style="font-family:monospace; color:#0C5DC5;">1280px</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:#888780;">Grid columns</span><span style="font-family:monospace; color:#0C5DC5;">12 · 24px gutter</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:#888780;">Side margin</span><span style="font-family:monospace; color:#0C5DC5;">80px desktop</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:#888780;">Sección vertical</span><span style="font-family:monospace; color:#0C5DC5;">64–96px padding</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:#888780;">Fuente instalada</span><span style="font-family:monospace; color:#0C5DC5;">Nunito + Inter</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

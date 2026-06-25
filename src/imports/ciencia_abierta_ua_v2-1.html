@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciencia Abierta — Universidad de Antofagasta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:#1A1A18;background:#fff;overflow-x:hidden}
+
+:root{
+  --dark:#03254C;
+  --blue:#0C5DC5;
+  --mid:#185FA5;
+  --light:#4A8FE8;
+  --tint:#E6F1FB;
+  --surf:#F5F5F0;
+  --bdr:#E0DED8;
+  --txt:#1A1A18;
+  --muted:#5F5E5A;
+  --gray:#888780;
+  --max:1280px;
+  --px:80px;
+  --py:72px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* ── UTILITIES ── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--px)}
+.line{width:32px;height:3px;background:var(--blue);border-radius:2px;margin-bottom:10px}
+.line-lt{background:var(--light)}
+.sh h2{font-family:'Nunito',sans-serif;font-size:26px;font-weight:800;color:var(--dark);line-height:1.25;margin-bottom:8px}
+.sh p{font-size:14px;color:var(--muted);line-height:1.7;max-width:560px}
+.sh{margin-bottom:36px}
+.sh-lt h2{color:#fff}
+.sh-lt p{color:#A8C4E0}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-24px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.rv-l.on{opacity:1;transform:none}
+
+/* ── BTNS ── */
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;border-radius:6px;padding:11px 22px;cursor:pointer;border:none;text-decoration:none;transition:all 180ms ease}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--blue);color:#fff}
+.btn-p:hover{background:var(--mid);transform:translateY(-1px)}
+.btn-o{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn-o:hover{background:var(--blue);color:#fff}
+.btn-gd{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-gd:hover{background:rgba(255,255,255,.18)}
+.btn-w{background:#fff;color:var(--blue)}
+.btn-w:hover{background:var(--tint)}
+.btn-sm{font-size:11px;padding:7px 14px}
+
+/* ── TAGS ── */
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.45px;text-transform:uppercase;padding:3px 9px;border-radius:4px;transition:filter 150ms}
+.tag:hover{filter:brightness(.92)}
+.t-bl{background:#E6F1FB;color:#0C447C}
+.t-gr{background:#E1F5EE;color:#085041}
+.t-am{background:#FAEEDA;color:#633806}
+.t-pu{background:#EEEDFE;color:#3C3489}
+.t-pk{background:#FBEAF0;color:#72243E}
+.t-co{background:#FAECE7;color:#712B13}
+
+/* ── CARDS ── */
+.card{background:#fff;border:.5px solid var(--bdr);border-radius:10px;overflow:hidden;transition:transform 240ms ease,border-color 240ms ease,box-shadow 240ms ease}
+.card:hover{transform:translateY(-4px);border-color:var(--light);box-shadow:0 10px 28px rgba(12,93,197,.11)}
+.card-body{padding:18px}
+.card-title{font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:var(--dark);line-height:1.4;margin:8px 0 5px}
+.card-desc{font-size:11px;color:var(--muted);line-height:1.65}
+.card-link{font-size:11px;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;gap:4px;text-decoration:none;margin-top:10px;transition:gap 180ms}
+.card-link:hover{gap:9px}
+.thumb{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:rgba(255,255,255,.25);font-size:11px;font-weight:600}
+.thumb i{font-size:36px}
+
+/* tool card */
+.tc{background:#fff;border:.5px solid var(--bdr);border-radius:10px;padding:18px;display:flex;gap:14px;align-items:flex-start;transition:transform 240ms ease,border-color 240ms ease,box-shadow 240ms ease}
+.tc:hover{transform:translateY(-3px);border-color:var(--light);box-shadow:0 8px 22px rgba(12,93,197,.1)}
+.tc-ico{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.tc-title{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--dark);margin-bottom:4px}
+.tc-desc{font-size:11px;color:var(--muted);line-height:1.6}
+.tc-link{font-size:11px;font-weight:700;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-top:8px;transition:gap 180ms}
+.tc-link:hover{gap:9px}
+
+/* FAIR card */
+.fc{background:rgba(255,255,255,.07);border:.5px solid rgba(255,255,255,.14);border-radius:10px;padding:20px;transition:background 240ms}
+.fc:hover{background:rgba(255,255,255,.12)}
+.fc-ico{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:20px;color:#fff}
+.fc-l{font-family:'Nunito',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:2px}
+.fc-n{font-size:13px;font-weight:700;margin-bottom:7px}
+.fc-d{font-size:11px;color:#A8C4E0;line-height:1.65}
+
+/* route card */
+.rc{background:#fff;border:.5px solid var(--bdr);border-radius:8px;padding:16px;display:flex;flex-direction:column;transition:transform 240ms}
+.rc:hover{transform:translateY(-3px)}
+.rc-t{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;margin-bottom:6px}
+.rc-d{font-size:11px;color:var(--muted);line-height:1.6;flex:1;margin-bottom:12px}
+.rc-btn{color:#fff;border:none;border-radius:4px;padding:7px 0;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:filter 150ms}
+.rc-btn:hover{filter:brightness(1.12)}
+
+/* ── NAVBAR ── */
+.nav{position:sticky;top:0;z-index:200;background:var(--dark);height:56px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;width:100%}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo{width:36px;height:36px;background:var(--blue);border:1.5px solid var(--light);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo span{color:#fff;font-size:12px;font-weight:800;font-family:'Nunito',sans-serif}
+.nav-name strong{display:block;color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px}
+.nav-name small{color:#A8C4E0;font-size:9px}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nl{position:relative}
+.nl-a{color:#A8C4E0;font-size:12px;font-weight:500;padding:6px 10px;border-radius:5px;text-decoration:none;transition:color 150ms,background 150ms;white-space:nowrap;display:flex;align-items:center;gap:3px;cursor:pointer;background:transparent;border:none;font-family:'Inter',sans-serif}
+.nl-a:hover,.nl-a.on{color:#fff;background:rgba(255,255,255,.08)}
+.nl-a.active{color:#fff;border-bottom:2px solid var(--blue);border-radius:0;padding-bottom:4px}
+/* dropdown */
+.dd{display:none;position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:.5px solid var(--bdr);border-radius:8px;min-width:210px;box-shadow:0 12px 32px rgba(3,37,76,.18);z-index:300;padding:6px}
+.nl:hover .dd,.nl:focus-within .dd{display:block;animation:ddIn 180ms var(--ease)}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.dd-item{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:5px;text-decoration:none;font-size:12px;color:var(--dark);transition:background 150ms,color 150ms;font-weight:500}
+.dd-item:hover{background:var(--tint);color:var(--blue)}
+.dd-item i{font-size:15px;color:var(--blue);flex-shrink:0}
+.dd-sep{height:.5px;background:var(--bdr);margin:4px 0}
+.dd-label{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gray);padding:6px 12px 2px}
+
+/* ── HERO ── */
+.hero{background:var(--dark);padding:var(--py) 0 0}
+.hero-in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-bottom:var(--py)}
+.hero-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.hero-h1{font-family:'Nunito',sans-serif;font-size:40px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:6px}
+.hero-sub{font-family:'Nunito',sans-serif;font-size:20px;font-weight:400;color:#A8C4E0;margin-bottom:18px}
+.hero-desc{font-size:14px;color:#C5D9EF;line-height:1.75;max-width:420px;margin-bottom:28px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-img{background:rgba(255,255,255,.05);border:1.5px dashed rgba(255,255,255,.18);border-radius:12px;height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,.22);font-size:11px;font-weight:600;text-align:center;padding:20px}
+.hero-img i{font-size:52px}
+.stats{border-top:.5px solid rgba(255,255,255,.1);display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:22px 32px;text-align:center}
+.stat+.stat{border-left:.5px solid rgba(255,255,255,.1)}
+.stat strong{display:block;font-family:'Nunito',sans-serif;font-size:28px;font-weight:800;color:#fff}
+.stat span{font-size:12px;color:#A8C4E0;margin-top:3px;display:block}
+
+/* ── S2 QUIÉNES INTRO ── */
+.qi{padding:var(--py) 0;background:#fff}
+.qi-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.qi-quote{background:var(--tint);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0 22px;font-size:13px;color:#0C447C;font-style:italic;line-height:1.7}
+.qi-body{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:14px}
+.qi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pillar{border-radius:8px;padding:16px}
+.pillar i{font-size:22px;margin-bottom:8px;display:block}
+.pillar-t{font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;margin-bottom:4px}
+.pillar-d{font-size:10px;line-height:1.55}
+
+/* ── S3 FAIR ── */
+.fair{padding:var(--py) 0;background:var(--dark)}
+.fair-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+/* ── S4 REPOSITORIOS preview ── */
+.rep{padding:var(--py) 0;background:var(--surf)}
+.rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rep-card{background:#fff;border:.5px solid var(--bdr);border-radius:10px;overflow:hidden;transition:transform 240ms,border-color 240ms,box-shadow 240ms}
+.rep-card:hover{transform:translateY(-4px);border-color:var(--light);box-shadow:0 10px 28px rgba(12,93,197,.11)}
+.rep-card-head{padding:28px;display:flex;align-items:flex-start;gap:16px}
+.rep-icon{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px;color:#fff}
+.rep-name{font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:var(--dark);margin-bottom:5px}
+.rep-desc{font-size:12px;color:var(--muted);line-height:1.65}
+.rep-foot{border-top:.5px solid var(--bdr);padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+.rep-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px}
+.badge-live{background:#E1F5EE;color:#085041}
+.badge-soon{background:#FAEEDA;color:#633806}
+
+/* ── S5 HERRAMIENTAS preview ── */
+.tools{padding:var(--py) 0;background:#fff}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* ── S6 NOTICIAS ── */
+.news{padding:var(--py) 0;background:var(--surf)}
+.news-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.news-hdr-l .line{margin-bottom:6px}
+.news-hdr-l h2{font-family:'Nunito',sans-serif;font-size:26px;font-weight:800;color:var(--dark)}
+.news-main{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.nfeat{background:#fff;border:.5px solid var(--bdr);border-radius:10px;overflow:hidden;transition:box-shadow 240ms}
+.nfeat:hover{box-shadow:0 10px 30px rgba(12,93,197,.1)}
+.nfeat-thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:52px;color:rgba(255,255,255,.18)}
+.nfeat-body{padding:22px}
+.nfeat-title{font-family:'Nunito',sans-serif;font-size:17px;font-weight:700;color:var(--dark);line-height:1.35;margin:10px 0 10px}
+.nfeat-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.nfeat-meta{display:flex;gap:16px;font-size:11px;color:var(--gray);margin-bottom:14px}
+.nfeat-meta span{display:flex;align-items:center;gap:4px}
+.nside{display:flex;flex-direction:column;gap:10px}
+.nmini{background:#fff;border:.5px solid var(--bdr);border-radius:10px;padding:12px;display:flex;gap:12px;align-items:flex-start;transition:transform 180ms,border-color 180ms}
+.nmini:hover{transform:translateX(3px);border-color:var(--light)}
+.nmini-thumb{width:58px;height:58px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:rgba(255,255,255,.35)}
+.nmini-title{font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--dark);line-height:1.35;margin:5px 0 4px}
+.nmini-date{font-size:10px;color:var(--gray);display:flex;align-items:center;gap:3px}
+
+/* ── S7 CONOCE TU INVESTIGADOR ── */
+.inv{padding:var(--py) 0;background:#fff}
+.inv-in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.inv-intro{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:20px}
+.inv-feats{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.inv-feat{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--muted);line-height:1.55}
+.inv-feat-ico{width:28px;height:28px;background:var(--tint);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;color:var(--blue)}
+.inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inv-card{background:#fff;border:.5px solid var(--bdr);border-radius:10px;overflow:hidden;transition:transform 240ms,border-color 240ms}
+.inv-card:hover{transform:translateY(-3px);border-color:var(--light)}
+.inv-photo{height:110px;display:flex;align-items:center;justify-content:center;font-size:32px;color:rgba(255,255,255,.25)}
+.inv-info{padding:12px}
+.inv-name{font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--dark)}
+.inv-fac{font-size:10px;color:var(--gray);margin-top:2px}
+.inv-orcid{font-size:10px;color:var(--blue);font-weight:600;display:flex;align-items:center;gap:3px;margin-top:5px;text-decoration:none}
+.inv-cta{background:var(--surf);border:.5px dashed var(--bdr);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:20px;transition:background 180ms,border-color 180ms;min-height:140px;text-decoration:none}
+.inv-cta:hover{background:var(--tint);border-color:var(--light)}
+.inv-cta i{font-size:24px;color:var(--blue)}
+.inv-cta span{font-size:12px;font-weight:700;color:var(--blue)}
+/* video strip */
+.inv-video-strip{margin-top:28px}
+.inv-video-strip h3{font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:var(--dark);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.video-card{border-radius:8px;overflow:hidden;border:.5px solid var(--bdr);transition:transform 240ms,border-color 240ms}
+.video-card:hover{transform:translateY(-3px);border-color:var(--light)}
+.video-thumb{height:100px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.video-play{width:36px;height:36px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--blue);position:absolute}
+.video-info{padding:10px;background:#fff}
+.video-name{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;color:var(--dark)}
+.video-area{font-size:10px;color:var(--gray);margin-top:2px}
+
+/* ── S8 CONTACTO ── */
+.contact{padding:var(--py) 0;background:var(--dark)}
+.contact-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.cinfo-item{display:flex;align-items:flex-start;gap:12px}
+.cinfo-ico{width:40px;height:40px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;color:var(--light)}
+.cinfo-label{font-size:11px;color:#A8C4E0;margin-bottom:2px}
+.cinfo-val{font-size:13px;color:#fff;font-weight:500}
+.cinfo-val a{color:#fff;text-decoration:none}
+.cinfo-val a:hover{color:var(--light)}
+/* form */
+.cform{background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.12);border-radius:12px;padding:28px}
+.cform h3{font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:18px}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:11px;font-weight:600;color:#A8C4E0;margin-bottom:5px}
+.form-input{width:100%;background:rgba(255,255,255,.08);border:.5px solid rgba(255,255,255,.15);border-radius:6px;padding:10px 13px;font-size:13px;color:#fff;font-family:'Inter',sans-serif;transition:border-color 180ms,background 180ms;outline:none}
+.form-input::placeholder{color:rgba(255,255,255,.3)}
+.form-input:focus{border-color:var(--light);background:rgba(255,255,255,.12)}
+textarea.form-input{resize:vertical;min-height:100px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── CTA BAND ── */
+.cta{padding:60px 0;background:var(--blue);text-align:center}
+.cta h2{font-family:'Nunito',sans-serif;font-size:28px;font-weight:800;color:#fff;margin-bottom:10px}
+.cta p{font-size:14px;color:rgba(255,255,255,.82);margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.7}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+.footer{background:#021E3D;padding:48px 0 24px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px;text-decoration:none}
+.footer-logo{width:32px;height:32px;background:var(--blue);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.footer-logo span{color:#fff;font-size:10px;font-weight:800;font-family:'Nunito',sans-serif}
+.footer-bn strong{display:block;color:#fff;font-size:11px;font-weight:700}
+.footer-bn small{color:#A8C4E0;font-size:9px}
+.footer-desc{font-size:11px;color:#A8C4E0;line-height:1.7;max-width:220px}
+.footer-col-t{color:#fff;font-size:11px;font-weight:700;letter-spacing:.4px;margin-bottom:12px;font-family:'Nunito',sans-serif}
+.footer-links{display:flex;flex-direction:column;gap:7px}
+.footer-links a{color:#A8C4E0;font-size:11px;text-decoration:none;transition:color 150ms;display:flex;align-items:center;gap:5px}
+.footer-links a:hover{color:#fff}
+.footer-bottom{border-top:.5px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{color:#4A6A8A;font-size:10px}
+.footer-url{color:#4A6A8A;font-size:10px;text-decoration:none;transition:color 150ms}
+.footer-url:hover{color:var(--light)}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════ NAVBAR ════════════════════ -->
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="nav-brand">
+      <div class="nav-logo"><span>UA</span></div>
+      <div class="nav-name">
+        <strong>CIENCIA ABIERTA</strong>
+        <small>Universidad de Antofagasta</small>
+      </div>
+    </a>
+    <div class="nav-links">
+
+      <a href="#inicio" class="nl-a active">Inicio</a>
+
+      <!-- Quiénes somos dropdown -->
+      <div class="nl">
+        <button class="nl-a">¿Quiénes somos? <i class="ti ti-chevron-down" style="font-size:10px;"></i></button>
+        <div class="dd">
+          <div class="dd-label">La unidad</div>
+          <a href="quienes.html" class="dd-item"><i class="ti ti-target"></i> Misión y Visión</a>
+          <a href="quienes.html#alcances" class="dd-item"><i class="ti ti-layout-grid"></i> Alcances</a>
+          <a href="quienes.html#proyectos" class="dd-item"><i class="ti ti-briefcase"></i> Proyectos activos</a>
+          <div class="dd-sep"></div>
+          <a href="#contacto" class="dd-item"><i class="ti ti-mail"></i> Contacto</a>
+        </div>
+      </div>
+
+      <!-- Repositorios dropdown -->
+      <div class="nl">
+        <button class="nl-a">Repositorios <i class="ti ti-chevron-down" style="font-size:10px;"></i></button>
+        <div class="dd">
+          <div class="dd-label">Disponibles</div>
+          <a href="repositorio-productividad.html" class="dd-item"><i class="ti ti-chart-bar"></i> Repositorio de Productividad</a>
+          <div class="dd-sep"></div>
+          <div class="dd-label">Próximamente</div>
+          <a href="#" class="dd-item" style="opacity:.55;pointer-events:none;"><i class="ti ti-database"></i> Repositorio de Datos</a>
+        </div>
+      </div>
+
+      <!-- Herramientas dropdown -->
+      <div class="nl">
+        <button class="nl-a">Herramientas <i class="ti ti-chevron-down" style="font-size:10px;"></i></button>
+        <div class="dd">
+          <div class="dd-label">Identificación</div>
+          <a href="herramientas.html#orcid" class="dd-item"><i class="ti ti-id-badge"></i> ORCID iD</a>
+          <div class="dd-sep"></div>
+          <div class="dd-label">Publicación</div>
+          <a href="herramientas.html#rutas" class="dd-item"><i class="ti ti-road"></i> Rutas de publicación</a>
+          <a href="herramientas.html#licencias" class="dd-item"><i class="ti ti-license"></i> Licencias Creative Commons</a>
+          <div class="dd-sep"></div>
+          <div class="dd-label">Documentos</div>
+          <a href="herramientas.html#manuales" class="dd-item"><i class="ti ti-file-description"></i> Manuales y documentos</a>
+          <a href="herramientas.html#anid" class="dd-item"><i class="ti ti-building-bank"></i> Política ANID</a>
+        </div>
+      </div>
+
+      <a href="noticias.html" class="nl-a">Noticias</a>
+      <a href="investigadores.html" class="nl-a">Conoce tu investigador</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════ S1 HERO ════════════════════ -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-in">
+      <div class="rv-l">
+        <div class="hero-tags">
+          <span class="tag t-bl">Open Science</span>
+          <span class="tag t-gr">Open Data</span>
+          <span class="tag t-am">Acceso Abierto</span>
+        </div>
+        <h1 class="hero-h1">Unidad de<br>Ciencia Abierta</h1>
+        <p class="hero-sub">Universidad de Antofagasta</p>
+        <p class="hero-desc">Fomentamos la adopción de prácticas de Open Research y Open Data, instaurando una cultura de ciencia abierta que favorece la divulgación del conocimiento científico a la comunidad universitaria y al entorno.</p>
+        <div class="hero-btns">
+          <a href="#repositorios" class="btn btn-p"><i class="ti ti-compass"></i> Explorar recursos</a>
+          <a href="#quienes" class="btn btn-gd"><i class="ti ti-player-play"></i> ¿Qué es ciencia abierta?</a>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="hero-img">
+          <i class="ti ti-photo"></i>
+          <span>IMAGEN HERO<br>Laboratorio / Investigadores UA<br>1200 × 700 px</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><strong>+120</strong><span>Investigadores activos</span></div>
+      <div class="stat rv"><strong>5 Fac.</strong><span>Facultades cubiertas</span></div>
+      <div class="stat rv"><strong>FAIR</strong><span>Estándar de datos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ S2 QUIÉNES SOMOS (intro) ════════════════════ -->
+<section class="qi" id="quienes">
+  <div class="wrap">
+    <div class="qi-in">
+      <div class="rv-l">
+        <div class="sh">
+          <div class="line"></div>
+          <h2>¿Quiénes somos?</h2>
+        </div>
+        <p class="qi-body">La <strong style="color:var(--dark);">Unidad de Ciencia Abierta</strong> de la Universidad de Antofagasta promueve la apertura de la investigación científica — métodos, instrumentos y datos — para beneficio de toda la sociedad. Nos presentamos como un medio capaz de articular y dinamizar las políticas de ciencia, tecnología e innovación en la región.</p>
+        <div class="qi-quote">"La Ciencia Abierta es el movimiento que busca la apertura de la investigación científica para beneficio de toda la sociedad."</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="quienes.html" class="btn btn-p btn-sm"><i class="ti ti-arrow-right"></i> Misión y Visión</a>
+          <a href="quienes.html#alcances" class="btn btn-o btn-sm">Alcances y proyectos</a>
+        </div>
+      </div>
+      <div class="qi-grid">
+        <div class="pillar rv" style="background:#E6F1FB;">
+          <i class="ti ti-search" style="color:var(--blue);"></i>
+          <div class="pillar-t" style="color:#0C447C;">Conocimiento científico</div>
+          <div class="pillar-d" style="color:#185FA5;">Colaboración e intercambio abierto entre disciplinas</div>
+        </div>
+        <div class="pillar rv" style="background:#E1F5EE;">
+          <i class="ti ti-building" style="color:#0F6E56;"></i>
+          <div class="pillar-t" style="color:#085041;">Infraestructuras abiertas</div>
+          <div class="pillar-d" style="color:#0F6E56;">Plataformas que facilitan el acceso al conocimiento</div>
+        </div>
+        <div class="pillar rv" style="background:#FAEEDA;">
+          <i class="ti ti-exchange" style="color:#BA7517;"></i>
+          <div class="pillar-t" style="color:#633806;">Diálogo con otros sistemas</div>
+          <div class="pillar-d" style="color:#854F0B;">Reconoce la riqueza de distintos sistemas de conocimiento</div>
+        </div>
+        <div class="pillar rv" style="background:#EEEDFE;">
+          <i class="ti ti-users" style="color:#534AB7;"></i>
+          <div class="pillar-t" style="color:#3C3489;">Participación social</div>
+          <div class="pillar-d" style="color:#534AB7;">Más allá de la comunidad científica tradicional</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ S3 FAIR ════════════════════ -->
+<section class="fair" id="fair">
+  <div class="wrap">
+    <div class="sh sh-lt rv">
+      <div class="line line-lt"></div>
+      <h2>Principios FAIR</h2>
+      <p>Cuatro principios fundamentales para maximizar el valor de los datos de investigación. En español: <strong style="color:#fff;">Encontrable, Accesible, Interoperable y Reutilizable.</strong></p>
+    </div>
+    <div class="fair-grid">
+      <div class="fc rv" style="border-top:3px solid #378ADD;">
+        <div class="fc-ico" style="background:var(--blue);"><i class="ti ti-search"></i></div>
+        <div class="fc-l">F</div>
+        <div class="fc-n" style="color:#4A8FE8;">Encontrable</div>
+        <p class="fc-d">Los datos deben ser fáciles de localizar por humanos y computadoras, con metadatos ricos e identificadores persistentes.</p>
+      </div>
+      <div class="fc rv" style="border-top:3px solid #1D9E75;">
+        <div class="fc-ico" style="background:#0F6E56;"><i class="ti ti-lock-open"></i></div>
+        <div class="fc-l">A</div>
+        <div class="fc-n" style="color:#5DCAA5;">Accesible</div>
+        <p class="fc-d">Una vez encontrados, los datos deben ser recuperables mediante protocolos estandarizados, abiertos y libres.</p>
+      </div>
+      <div class="fc rv" style="border-top:3px solid #BA7517;">
+        <div class="fc-ico" style="background:#854F0B;"><i class="ti ti-settings-2"></i></div>
+        <div class="fc-l">I</div>
+        <div class="fc-n" style="color:#EF9F27;">Interoperable</div>
+        <p class="fc-d">Los datos deben integrarse con otros y ser compatibles con distintas aplicaciones y flujos de trabajo.</p>
+      </div>
+      <div class="fc rv" style="border-top:3px solid #534AB7;">
+        <div class="fc-ico" style="background:#3C3489;"><i class="ti ti-recycle"></i></div>
+        <div class="fc-l">R</div>
+        <div class="fc-n" style="color:#AFA9EC;">Reutilizable</div>
+        <p class="fc-d">Los metadatos deben describir bien los datos para que puedan replicarse y combinarse en distintos contextos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ S4 REPOSITORIOS ════════════════════ -->
+<section class="rep" id="repositorios">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="line"></div>
+      <h2>Repositorios</h2>
+      <p>Plataformas para depositar, preservar y dar visibilidad a la producción científica de la Universidad de Antofagasta.</p>
+    </div>
+    <div class="rep-grid">
+      <!-- Productividad -->
+      <div class="rep-card rv">
+        <div class="rep-card-head">
+          <div class="rep-icon" style="background:var(--blue);"><i class="ti ti-chart-bar"></i></div>
+          <div>
+            <div class="rep-name">Repositorio de Productividad</div>
+            <p class="rep-desc">Sistema institucional que centraliza y visibiliza la producción científica de los investigadores UA. Integra datos de ORCID, Web of Science y Scopus para generar perfiles actualizados automáticamente.</p>
+          </div>
+        </div>
+        <div class="rep-foot">
+          <span class="rep-badge badge-live"><i class="ti ti-circle-check" style="font-size:11px;"></i> Disponible</span>
+          <a href="repositorio-productividad.html" class="card-link">Acceder <i class="ti ti-arrow-right" style="font-size:11px;"></i></a>
+        </div>
+      </div>
+      <!-- Datos -->
+      <div class="rep-card rv" style="opacity:.75;">
+        <div class="rep-card-head">
+          <div class="rep-icon" style="background:#888780;"><i class="ti ti-database"></i></div>
+          <div>
+            <div class="rep-name">Repositorio de Datos</div>
+            <p class="rep-desc">Plataforma de depósito y preservación de los datos de investigación generados en la UA. Almacenamiento bajo los principios FAIR con metadatos estandarizados y asignación de DOI a cada dataset.</p>
+          </div>
+        </div>
+        <div class="rep-foot">
+          <span class="rep-badge badge-soon"><i class="ti ti-clock" style="font-size:11px;"></i> Próximamente</span>
+          <span style="font-size:11px;color:var(--gray);">En desarrollo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ S5 HERRAMIENTAS ════════════════════ -->
+<section class="tools" id="herramientas">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;" class="rv">
+      <div class="sh" style="margin-bottom:0;">
+        <div class="line"></div>
+        <h2>Herramientas para investigadores</h2>
+        <p>Recursos y plataformas disponibles para la comunidad UA.</p>
+      </div>
+      <a href="herramientas.html" class="btn btn-o btn-sm" style="flex-shrink:0;"><i class="ti ti-arrow-right"></i> Ver todas</a>
+    </div>
+    <div class="tools-grid">
+      <div class="tc rv">
+        <div class="tc-ico" style="background:#E6F1FB;"><i class="ti ti-id-badge" style="color:var(--blue);"></i></div>
+        <div>
+          <div class="tc-title">ORCID iD</div>
+          <p class="tc-desc">Identificador único y permanente que conecta tu historial de investigación sin importar cambios de institución o nombre.</p>
+          <a href="herramientas.html#orcid" class="tc-link">Registrarse <i class="ti ti-external-link" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+      <div class="tc rv">
+        <div class="tc-ico" style="background:#E1F5EE;"><i class="ti ti-road" style="color:#0F6E56;"></i></div>
+        <div>
+          <div class="tc-title">Rutas de publicación</div>
+          <p class="tc-desc">Bronce, Verde, Dorada, Híbrida y Diamante: conoce cada alternativa para publicar en acceso abierto.</p>
+          <a href="herramientas.html#rutas" class="tc-link">Explorar rutas <i class="ti ti-arrow-right" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+      <div class="tc rv">
+        <div class="tc-ico" style="background:#FAEEDA;"><i class="ti ti-license" style="color:#BA7517;"></i></div>
+        <div>
+          <div class="tc-title">Licencias Creative Commons</div>
+          <p class="tc-desc">Elige la licencia CC adecuada para tu obra y define los términos de uso y distribución de tu investigación.</p>
+          <a href="herramientas.html#licencias" class="tc-link">Elegir licencia <i class="ti ti-arrow-right" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+      <div class="tc rv">
+        <div class="tc-ico" style="background:#EEEDFE;"><i class="ti ti-building-bank" style="color:#534AB7;"></i></div>
+        <div>
+          <div class="tc-title">Política ANID</div>
+          <p class="tc-desc">Requisitos de acceso abierto para proyectos con financiamiento ANID. Normas vigentes y plazos de cumplimiento.</p>
+          <a href="herramientas.html#anid" class="tc-link">Ver política <i class="ti ti-external-link" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+      <div class="tc rv">
+        <div class="tc-ico" style="background:#FAECE7;"><i class="ti ti-file-description" style="color:#993C1D;"></i></div>
+        <div>
+          <div class="tc-title">Manuales y documentos</div>
+          <p class="tc-desc">Guías prácticas, políticas institucionales y documentación sobre ciencia abierta para la comunidad UA.</p>
+          <a href="herramientas.html#manuales" class="tc-link">Ver documentos <i class="ti ti-arrow-right" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+      <div class="tc rv">
+        <div class="tc-ico" style="background:#FBEAF0;"><i class="ti ti-world" style="color:#993556;"></i></div>
+        <div>
+          <div class="tc-title">Más sobre ciencia abierta</div>
+          <p class="tc-desc">Plataformas internacionales, artículos de referencia y comunidades de práctica en Open Science.</p>
+          <a href="herramientas.html#recursos" class="tc-link">Ver recursos <i class="ti ti-arrow-right" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ S6 NOTICIAS ════════════════════ -->
+<section class="news" id="noticias">
+  <div class="wrap">
+    <div class="news-hdr rv">
+      <div class="news-hdr-l">
+        <div class="line"></div>
+        <h2>Noticias y actividades</h2>
+      </div>
+      <a href="noticias.html" class="btn btn-o btn-sm"><i class="ti ti-arrow-right"></i> Ver todas</a>
+    </div>
+    <div class="news-main">
+      <div class="nfeat rv">
+        <div class="nfeat-thumb" style="background:var(--blue);"><i class="ti ti-news"></i></div>
+        <div class="nfeat-body">
+          <span class="tag t-am">Evento</span>
+          <h3 class="nfeat-title">Semana Internacional del Acceso Abierto 2024 — UA se suma a la celebración global</h3>
+          <p class="nfeat-desc">La Universidad de Antofagasta se une a la celebración anual con actividades de capacitación, charlas abiertas y presentación del nuevo repositorio institucional para la comunidad UA.</p>
+          <div class="nfeat-meta">
+            <span><i class="ti ti-calendar" style="font-size:12px;"></i> 21 oct 2024</span>
+            <span><i class="ti ti-eye" style="font-size:12px;"></i> 284 vistas</span>
+            <span><i class="ti ti-clock" style="font-size:12px;"></i> 4 min lectura</span>
+          </div>
+          <a href="noticias.html" class="card-link">Leer noticia <i class="ti ti-arrow-right" style="font-size:11px;"></i></a>
+        </div>
+      </div>
+      <div class="nside">
+        <div class="nmini rv">
+          <div class="nmini-thumb" style="background:var(--mid);"><i class="ti ti-database"></i></div>
+          <div>
+            <span class="tag t-pu" style="font-size:9px;">Repositorio</span>
+            <div class="nmini-title">Repositorio institucional de datos UA: primeros pasos</div>
+            <div class="nmini-date"><i class="ti ti-calendar" style="font-size:10px;"></i> 15 oct 2024</div>
+          </div>
+        </div>
+        <div class="nmini rv">
+          <div class="nmini-thumb" style="background:var(--dark);"><i class="ti ti-id-badge"></i></div>
+          <div>
+            <span class="tag t-pk" style="font-size:9px;">ORCID</span>
+            <div class="nmini-title">Taller: registra y conecta tu ORCID iD como investigador UA</div>
+            <div class="nmini-date"><i class="ti ti-calendar" style="font-size:10px;"></i> 10 oct 2024</div>
+          </div>
+        </div>
+        <div class="nmini rv">
+          <div class="nmini-thumb" style="background:#0C447C;"><i class="ti ti-file-certificate"></i></div>
+          <div>
+            <span class="tag t-co" style="font-size:9px;">Política ANID</span>
+            <div class="nmini-title">Nueva política de acceso abierto ANID: lo que debes saber</div>
+            <div class="nmini-date"><i class="ti ti-calendar" style="font-size:10px;"></i> 3 oct 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ S7 CONOCE TU INVESTIGADOR ════════════════════ -->
+<section class="inv" id="investigadores">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="line"></div>
+      <h2>Conoce a tu investigador</h2>
+    </div>
+    <div class="inv-in">
+      <div class="rv-l">
+        <p class="inv-intro">Descubre la productividad científica de los investigadores de la Universidad de Antofagasta. Cada perfil integra publicaciones, proyectos, métricas de impacto y presencia en plataformas internacionales.</p>
+        <div class="inv-feats">
+          <div class="inv-feat rv">
+            <div class="inv-feat-ico"><i class="ti ti-id-badge"></i></div>
+            <span>Perfil ORCID vinculado y actualizado automáticamente</span>
+          </div>
+          <div class="inv-feat rv">
+            <div class="inv-feat-ico"><i class="ti ti-chart-dots"></i></div>
+            <span>Métricas de citación: h-index, Web of Science, Scopus</span>
+          </div>
+          <div class="inv-feat rv">
+            <div class="inv-feat-ico"><i class="ti ti-briefcase"></i></div>
+            <span>Proyectos de investigación activos y financiamiento</span>
+          </div>
+          <div class="inv-feat rv">
+            <div class="inv-feat-ico"><i class="ti ti-video"></i></div>
+            <span>Video de presentación del investigador y su área</span>
+          </div>
+        </div>
+        <a href="investigadores.html" class="btn btn-p"><i class="ti ti-users"></i> Ver todos los investigadores</a>
+      </div>
+      <div>
+        <div class="inv-grid">
+          <div class="inv-card rv">
+            <div class="inv-photo" style="background:var(--blue);"><i class="ti ti-user"></i></div>
+            <div class="inv-info">
+              <div class="inv-name">Dr. [Nombre Apellido]</div>
+              <div class="inv-fac">Fac. Ciencias Básicas</div>
+              <a href="#" class="inv-orcid"><i class="ti ti-id-badge" style="font-size:11px;"></i> ORCID</a>
+            </div>
+          </div>
+          <div class="inv-card rv">
+            <div class="inv-photo" style="background:var(--mid);"><i class="ti ti-user"></i></div>
+            <div class="inv-info">
+              <div class="inv-name">Dra. [Nombre Apellido]</div>
+              <div class="inv-fac">Fac. Ingeniería</div>
+              <a href="#" class="inv-orcid"><i class="ti ti-id-badge" style="font-size:11px;"></i> ORCID</a>
+            </div>
+          </div>
+          <div class="inv-card rv">
+            <div class="inv-photo" style="background:var(--dark);"><i class="ti ti-user"></i></div>
+            <div class="inv-info">
+              <div class="inv-name">Dr. [Nombre Apellido]</div>
+              <div class="inv-fac">Fac. Ciencias del Mar</div>
+              <a href="#" class="inv-orcid"><i class="ti ti-id-badge" style="font-size:11px;"></i> ORCID</a>
+            </div>
+          </div>
+          <a href="investigadores.html" class="inv-cta rv">
+            <i class="ti ti-arrow-right"></i>
+            <span>Ver todos</span>
+          </a>
+        </div>
+        <!-- Video strip -->
+        <div class="inv-video-strip rv">
+          <h3><i class="ti ti-video" style="color:var(--blue);font-size:18px;"></i> Videos de investigadores</h3>
+          <div class="video-grid">
+            <div class="video-card rv">
+              <div class="video-thumb" style="background:var(--dark);">
+                <i class="ti ti-photo" style="font-size:28px;color:rgba(255,255,255,.2);"></i>
+                <div class="video-play"><i class="ti ti-player-play"></i></div>
+              </div>
+              <div class="video-info">
+                <div class="video-name">Dr. [Nombre Apellido]</div>
+                <div class="video-area">Minería y Recursos Naturales</div>
+              </div>
+            </div>
+            <div class="video-card rv">
+              <div class="video-thumb" style="background:var(--mid);">
+                <i class="ti ti-photo" style="font-size:28px;color:rgba(255,255,255,.2);"></i>
+                <div class="video-play"><i class="ti ti-player-play"></i></div>
+              </div>
+              <div class="video-info">
+                <div class="video-name">Dra. [Nombre Apellido]</div>
+                <div class="video-area">Biotecnología</div>
+              </div>
+            </div>
+            <div class="video-card rv">
+              <div class="video-thumb" style="background:#0C447C;">
+                <i class="ti ti-photo" style="font-size:28px;color:rgba(255,255,255,.2);"></i>
+                <div class="video-play"><i class="ti ti-player-play"></i></div>
+              </div>
+              <div class="video-info">
+                <div class="video-name">Dr. [Nombre Apellido]</div>
+                <div class="video-area">Astrofísica</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ S8 CONTACTO ════════════════════ -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="contact-in">
+      <div class="rv-l">
+        <div class="sh sh-lt">
+          <div class="line line-lt"></div>
+          <h2>Contacto</h2>
+          <p>¿Tienes dudas sobre ciencia abierta, publicación en acceso abierto o el uso de herramientas? Nuestro equipo está disponible para orientarte.</p>
+        </div>
+        <div class="contact-info">
+          <div class="cinfo-item rv">
+            <div class="cinfo-ico"><i class="ti ti-mail"></i></div>
+            <div>
+              <div class="cinfo-label">Correo electrónico</div>
+              <div class="cinfo-val"><a href="mailto:biblioteca@uantof.cl">biblioteca@uantof.cl</a></div>
+            </div>
+          </div>
+          <div class="cinfo-item rv">
+            <div class="cinfo-ico"><i class="ti ti-phone"></i></div>
+            <div>
+              <div class="cinfo-label">Teléfono</div>
+              <div class="cinfo-val"><a href="tel:+56526371740">(55) 2 637174</a></div>
+            </div>
+          </div>
+          <div class="cinfo-item rv">
+            <div class="cinfo-ico"><i class="ti ti-map-pin"></i></div>
+            <div>
+              <div class="cinfo-label">Dirección</div>
+              <div class="cinfo-val">Av. Angamos 601, Antofagasta<br><span style="font-size:11px;color:#A8C4E0;">Biblioteca Central, Piso 2</span></div>
+            </div>
+          </div>
+          <div class="cinfo-item rv">
+            <div class="cinfo-ico"><i class="ti ti-clock"></i></div>
+            <div>
+              <div class="cinfo-label">Horario de atención</div>
+              <div class="cinfo-val">Lunes a viernes<br><span style="font-size:11px;color:#A8C4E0;">08:30 – 17:30 hrs.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="cform">
+          <h3><i class="ti ti-send" style="color:var(--light);margin-right:6px;"></i> Envíanos un mensaje</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-input" placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Correo</label>
+              <input type="email" class="form-input" placeholder="tu@uantof.cl">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Facultad / Unidad</label>
+            <input type="text" class="form-input" placeholder="Ej. Facultad de Ciencias Básicas">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tema de consulta</label>
+            <select class="form-input" style="appearance:none;cursor:pointer;">
+              <option value="">Seleccionar tema...</option>
+              <option>ORCID iD</option>
+              <option>Publicación en acceso abierto</option>
+              <option>Repositorio institucional</option>
+              <option>Licencias Creative Commons</option>
+              <option>Datos de investigación (FAIR)</option>
+              <option>Política ANID</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mensaje</label>
+            <textarea class="form-input" placeholder="Describe tu consulta..."></textarea>
+          </div>
+          <button class="btn btn-p" style="width:100%;justify-content:center;"><i class="ti ti-send"></i> Enviar mensaje</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="footer-brand">
+          <div class="footer-logo"><span>UA</span></div>
+          <div class="footer-bn">
+            <strong>Ciencia Abierta UA</strong>
+            <small>Universidad de Antofagasta</small>
+          </div>
+        </a>
+        <p class="footer-desc">Unidad adscrita a la Vicerrectoría de Investigación, Innovación y Postgrado. Av. Angamos 601, Antofagasta, Chile.</p>
+      </div>
+      <div>
+        <div class="footer-col-t">Navegación</div>
+        <div class="footer-links">
+          <a href="#inicio"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Inicio</a>
+          <a href="quienes.html"><i class="ti ti-chevron-right" style="font-size:10px;"></i> ¿Quiénes somos?</a>
+          <a href="#repositorios"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Repositorios</a>
+          <a href="#herramientas"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Herramientas</a>
+          <a href="noticias.html"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Noticias</a>
+          <a href="investigadores.html"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Investigadores</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-t">Herramientas</div>
+        <div class="footer-links">
+          <a href="herramientas.html#orcid"><i class="ti ti-chevron-right" style="font-size:10px;"></i> ORCID iD</a>
+          <a href="herramientas.html#rutas"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Rutas publicación</a>
+          <a href="herramientas.html#licencias"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Licencias CC</a>
+          <a href="herramientas.html#anid"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Política ANID</a>
+          <a href="herramientas.html#manuales"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Manuales</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-t">Contacto</div>
+        <div class="footer-links">
+          <a href="mailto:biblioteca@uantof.cl"><i class="ti ti-mail" style="font-size:12px;"></i> biblioteca@uantof.cl</a>
+          <a href="#"><i class="ti ti-map-pin" style="font-size:12px;"></i> Av. Angamos 601</a>
+          <a href="tel:+56526371740"><i class="ti ti-phone" style="font-size:12px;"></i> (55) 2 637174</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 Universidad de Antofagasta — Unidad de Ciencia Abierta</span>
+      <a href="https://uantof.cl" class="footer-url" target="_blank">uantof.cl</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el = e.target;
+    const par = el.closest('.stagger');
+    if(par){
+      const sibs = [...par.querySelectorAll('.rv,.rv-l')];
+      const i = sibs.indexOf(el);
+      setTimeout(()=>el.classList.add('on'), i*110);
+    } else {
+      el.classList.add('on');
+    }
+    obs.unobserve(el);
+  });
+},{threshold:.1});
+document.querySelectorAll('.rv,.rv-l').forEach(el=>obs.observe(el));
+
+/* navbar active on scroll */
+const secs = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nl-a[href^="#"]');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-80) cur=s.id; });
+  links.forEach(a=>{ a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
+},{passive:true});
+</script>
+</body>
+</html>

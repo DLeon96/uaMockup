@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciencia Abierta — Universidad de Antofagasta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  /* ── RESET ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: #1A1A18; background: #fff; overflow-x: hidden; }
+
+  /* ── TOKENS ── */
+  :root {
+    --ua-dark:   #03254C;
+    --ua-blue:   #0C5DC5;
+    --ua-mid:    #185FA5;
+    --ua-light:  #4A8FE8;
+    --ua-tint:   #E6F1FB;
+    --surface:   #F5F5F0;
+    --border:    #E0DED8;
+    --text:      #1A1A18;
+    --muted:     #5F5E5A;
+    --gray:      #888780;
+
+    --r-sm:  4px;
+    --r-btn: 6px;
+    --r-icon:8px;
+    --r-card:10px;
+
+    --dur-fast:   180ms;
+    --dur-normal: 240ms;
+    --dur-slow:   400ms;
+    --ease-spring: cubic-bezier(.16,1,.3,1);
+
+    --max-w: 1280px;
+    --pad-x: 80px;
+    --pad-y: 72px;
+  }
+
+  /* ── UTILITIES ── */
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+  .accent-line { width: 32px; height: 3px; background: var(--ua-blue); border-radius: 2px; margin-bottom: 10px; }
+  .accent-line--light { background: var(--ua-light); }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--gray); margin-bottom: 6px; font-family: 'Inter', sans-serif; }
+  img { display: block; width: 100%; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity var(--dur-slow) var(--ease-spring),
+                transform var(--dur-slow) var(--ease-spring);
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity var(--dur-slow) var(--ease-spring), transform var(--dur-slow) var(--ease-spring); }
+  .reveal-left.is-visible { opacity: 1; transform: none; }
+  .stagger > * { opacity: 0; transform: translateY(18px); transition: opacity var(--dur-slow) var(--ease-spring), transform var(--dur-slow) var(--ease-spring); }
+  .stagger > *.is-visible { opacity: 1; transform: none; }
+
+  /* ── BUTTONS ── */
+  .btn { display: inline-flex; align-items: center; gap: 7px; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; border-radius: var(--r-btn); padding: 11px 22px; cursor: pointer; border: none; transition: background var(--dur-fast) ease, transform var(--dur-fast) ease, color var(--dur-fast) ease; text-decoration: none; }
+  .btn:active { transform: scale(0.97); }
+  .btn--primary { background: var(--ua-blue); color: #fff; }
+  .btn--primary:hover { background: var(--ua-mid); transform: translateY(-1px); }
+  .btn--ghost-dark { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn--ghost-dark:hover { background: rgba(255,255,255,0.18); }
+  .btn--outline { background: transparent; color: var(--ua-blue); border: 1.5px solid var(--ua-blue); }
+  .btn--outline:hover { background: var(--ua-blue); color: #fff; }
+  .btn--white { background: #fff; color: var(--ua-blue); }
+  .btn--white:hover { background: var(--ua-tint); }
+  .btn--sm { font-size: 11px; padding: 7px 14px; }
+
+  /* ── TAGS ── */
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.45px; text-transform: uppercase; padding: 3px 9px; border-radius: var(--r-sm); transition: background var(--dur-fast), color var(--dur-fast); cursor: default; }
+  .tag--blue    { background: #E6F1FB; color: #0C447C; }
+  .tag--green   { background: #E1F5EE; color: #085041; }
+  .tag--amber   { background: #FAEEDA; color: #633806; }
+  .tag--purple  { background: #EEEDFE; color: #3C3489; }
+  .tag--pink    { background: #FBEAF0; color: #72243E; }
+  .tag--coral   { background: #FAECE7; color: #712B13; }
+  .tag--gray    { background: #F1EFE8; color: #444441; }
+  .tag:hover    { filter: brightness(0.94); }
+
+  /* ── CARDS ── */
+  .card { background: #fff; border: 0.5px solid var(--border); border-radius: var(--r-card); overflow: hidden; transition: transform var(--dur-normal) ease, border-color var(--dur-normal) ease, box-shadow var(--dur-normal) ease; }
+  .card:hover { transform: translateY(-4px); border-color: var(--ua-light); box-shadow: 0 10px 28px rgba(12,93,197,0.11); }
+  .card__thumb { height: 160px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; overflow: hidden; }
+  .card__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+  .card:hover .card__thumb img { transform: scale(1.04); }
+  .card__thumb--ph { background: var(--ua-blue); color: rgba(255,255,255,0.3); font-size: 11px; font-weight: 600; }
+  .card__body { padding: 16px; }
+  .card__title { font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; color: var(--ua-dark); line-height: 1.4; margin: 7px 0 5px; }
+  .card__desc { font-size: 11px; color: var(--muted); line-height: 1.65; }
+  .card__meta { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .card__date { font-size: 10px; color: var(--gray); display: flex; align-items: center; gap: 4px; }
+  .card__link { font-size: 11px; font-weight: 700; color: var(--ua-blue); display: inline-flex; align-items: center; gap: 4px; text-decoration: none; transition: gap var(--dur-fast) ease; }
+  .card__link:hover { gap: 8px; }
+
+  /* tool card */
+  .tool-card { background: #fff; border: 0.5px solid var(--border); border-radius: var(--r-card); padding: 18px; display: flex; gap: 14px; align-items: flex-start; transition: transform var(--dur-normal) ease, border-color var(--dur-normal) ease, box-shadow var(--dur-normal) ease; }
+  .tool-card:hover { transform: translateY(-3px); border-color: var(--ua-light); box-shadow: 0 8px 22px rgba(12,93,197,0.10); }
+  .tool-card__icon { width: 40px; height: 40px; border-radius: var(--r-icon); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; }
+  .tool-card__title { font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; color: var(--ua-dark); margin-bottom: 5px; }
+  .tool-card__desc { font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .tool-card__link { font-size: 11px; font-weight: 700; color: var(--ua-blue); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; transition: gap var(--dur-fast); }
+  .tool-card__link:hover { gap: 8px; }
+
+  /* investigador card */
+  .inv-card { background: #fff; border: 0.5px solid var(--border); border-radius: var(--r-card); overflow: hidden; transition: transform var(--dur-normal) ease, border-color var(--dur-normal) ease; }
+  .inv-card:hover { transform: translateY(-3px); border-color: var(--ua-light); }
+  .inv-card__photo { height: 120px; display: flex; align-items: center; justify-content: center; }
+  .inv-card__body { padding: 12px; }
+  .inv-card__name { font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; color: var(--ua-dark); }
+  .inv-card__fac  { font-size: 10px; color: var(--gray); margin-top: 2px; }
+  .inv-card__orcid { font-size: 10px; color: var(--ua-blue); font-weight: 600; display: flex; align-items: center; gap: 3px; margin-top: 5px; text-decoration: none; }
+
+  /* FAIR card */
+  .fair-card { background: rgba(255,255,255,0.07); border: 0.5px solid rgba(255,255,255,0.14); border-radius: var(--r-card); padding: 20px; transition: background var(--dur-normal) ease; }
+  .fair-card:hover { background: rgba(255,255,255,0.11); }
+  .fair-card__icon { width: 42px; height: 42px; border-radius: var(--r-icon); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 20px; color: #fff; }
+  .fair-card__letter { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+  .fair-card__label { font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+  .fair-card__desc { font-size: 11px; color: #A8C4E0; line-height: 1.65; }
+
+  /* route card */
+  .route-card { background: #fff; border: 0.5px solid var(--border); border-radius: 8px; padding: 16px 14px; display: flex; flex-direction: column; gap: 0; transition: transform var(--dur-normal) ease; }
+  .route-card:hover { transform: translateY(-3px); }
+  .route-card__title { font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .route-card__desc { font-size: 11px; color: var(--muted); line-height: 1.6; flex: 1; margin-bottom: 12px; }
+  .route-card__btn { color: #fff; border: none; border-radius: 4px; padding: 7px 0; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; transition: filter var(--dur-fast); }
+  .route-card__btn:hover { filter: brightness(1.1); }
+
+  /* section heading shorthand */
+  .sh { margin-bottom: 36px; }
+  .sh h2 { font-family: 'Nunito', sans-serif; font-size: 26px; font-weight: 800; color: var(--ua-dark); line-height: 1.25; margin-bottom: 8px; }
+  .sh p  { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 560px; }
+  .sh--light h2 { color: #fff; }
+  .sh--light p  { color: #A8C4E0; }
+  .sh--light .accent-line { background: var(--ua-light); }
+
+  /* ── NAVBAR ── */
+  .navbar { position: sticky; top: 0; z-index: 100; background: var(--ua-dark); height: 56px; display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .navbar__inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .navbar__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .navbar__logo  { width: 36px; height: 36px; background: var(--ua-blue); border: 1.5px solid var(--ua-light); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .navbar__logo span { color: #fff; font-size: 12px; font-weight: 800; font-family: 'Nunito', sans-serif; }
+  .navbar__name  { line-height: 1.2; }
+  .navbar__name strong { display: block; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+  .navbar__name small  { color: #A8C4E0; font-size: 9px; }
+  .navbar__nav { display: flex; gap: 4px; align-items: center; }
+  .navbar__link { color: #A8C4E0; font-size: 12px; font-weight: 500; padding: 6px 10px; border-radius: 5px; text-decoration: none; transition: color var(--dur-fast), background var(--dur-fast); white-space: nowrap; display: flex; align-items: center; gap: 3px; }
+  .navbar__link:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  .navbar__link.active { color: #fff; border-bottom: 2px solid var(--ua-blue); border-radius: 0; padding-bottom: 4px; }
+
+  /* ── HERO ── */
+  .hero { background: var(--ua-dark); padding: var(--pad-y) 0 0; }
+  .hero__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-bottom: var(--pad-y); }
+  .hero__tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .hero__h1 { font-family: 'Nunito', sans-serif; font-size: 38px; font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 6px; }
+  .hero__sub { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 400; color: #A8C4E0; margin-bottom: 16px; }
+  .hero__desc { font-size: 14px; color: #C5D9EF; line-height: 1.75; max-width: 420px; margin-bottom: 28px; }
+  .hero__btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero__img { background: rgba(255,255,255,0.05); border: 1.5px dashed rgba(255,255,255,0.18); border-radius: 12px; height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: rgba(255,255,255,0.25); font-size: 12px; font-weight: 600; text-align: center; padding: 20px; }
+  .hero__img i { font-size: 48px; }
+  .hero__stats { border-top: 0.5px solid rgba(255,255,255,0.1); display: grid; grid-template-columns: repeat(3,1fr); }
+  .hero__stat { padding: 24px 32px; text-align: center; }
+  .hero__stat + .hero__stat { border-left: 0.5px solid rgba(255,255,255,0.1); }
+  .hero__stat strong { display: block; font-family: 'Nunito', sans-serif; font-size: 28px; font-weight: 800; color: #fff; }
+  .hero__stat span   { font-size: 12px; color: #A8C4E0; margin-top: 3px; display: block; }
+
+  /* ── S2 QUÉ ES ── */
+  .que-es { padding: var(--pad-y) 0; background: #fff; }
+  .que-es__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .que-es__quote { background: var(--ua-tint); border-left: 3px solid var(--ua-blue); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 18px 0 24px; font-size: 13px; color: #0C447C; font-style: italic; line-height: 1.7; }
+  .que-es__pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pillar { border-radius: 8px; padding: 16px; }
+  .pillar i { font-size: 22px; margin-bottom: 8px; display: block; }
+  .pillar__title { font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .pillar__desc  { font-size: 10px; line-height: 1.55; }
+
+  /* ── S3 MISIÓN VISIÓN ── */
+  .mv { padding: var(--pad-y) 0; background: var(--surface); }
+  .mv__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .mv__card { background: #fff; border: 0.5px solid var(--border); border-radius: var(--r-card); padding: 28px; }
+  .mv__icon-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .mv__icon { width: 42px; height: 42px; border-radius: var(--r-icon); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; flex-shrink: 0; }
+  .mv__title { font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 700; color: var(--ua-dark); }
+  .mv__body { font-size: 13px; color: var(--muted); line-height: 1.8; }
+  .mv__body strong { color: var(--ua-blue); font-weight: 600; }
+
+  /* ── S4 FAIR ── */
+  .fair { padding: var(--pad-y) 0; background: var(--ua-dark); }
+  .fair__grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+
+  /* ── S5 TRABAJAMOS ── */
+  .works { padding: var(--pad-y) 0; background: #fff; }
+  .works__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+
+  /* ── S6 RUTAS ── */
+  .routes { padding: var(--pad-y) 0; background: var(--surface); }
+  .routes__grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }
+
+  /* ── S7 HERRAMIENTAS ── */
+  .tools { padding: var(--pad-y) 0; background: #fff; }
+  .tools__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+
+  /* ── S8 NOTICIAS ── */
+  .news { padding: var(--pad-y) 0; background: var(--surface); }
+  .news__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+  .news__grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+  .news__featured { border: 0.5px solid var(--border); border-radius: var(--r-card); overflow: hidden; background: #fff; transition: box-shadow var(--dur-normal); }
+  .news__featured:hover { box-shadow: 0 10px 30px rgba(12,93,197,0.1); }
+  .news__feat-thumb { height: 200px; background: var(--ua-blue); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.2); font-size: 48px; }
+  .news__feat-body { padding: 22px; }
+  .news__feat-title { font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 700; color: var(--ua-dark); line-height: 1.35; margin: 10px 0 10px; }
+  .news__feat-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+  .news__feat-meta { display: flex; gap: 16px; font-size: 11px; color: var(--gray); margin-bottom: 14px; }
+  .news__feat-meta span { display: flex; align-items: center; gap: 4px; }
+  .news__side { display: flex; flex-direction: column; gap: 10px; }
+  .news__mini { background: #fff; border: 0.5px solid var(--border); border-radius: var(--r-card); padding: 12px; display: flex; gap: 12px; align-items: flex-start; transition: transform var(--dur-fast), border-color var(--dur-fast); }
+  .news__mini:hover { transform: translateX(3px); border-color: var(--ua-light); }
+  .news__mini-thumb { width: 58px; height: 58px; border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; color: rgba(255,255,255,0.4); }
+  .news__mini-title { font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; color: var(--ua-dark); line-height: 1.35; margin: 5px 0 4px; }
+  .news__mini-date { font-size: 10px; color: var(--gray); display: flex; align-items: center; gap: 3px; }
+
+  /* ── S9 INVESTIGADOR ── */
+  .inv { padding: var(--pad-y) 0; background: #fff; }
+  .inv__grid-outer { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .inv__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .inv__cta-cell { background: var(--surface); border: 0.5px dashed var(--border); border-radius: var(--r-card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; padding: 20px; transition: border-color var(--dur-fast), background var(--dur-fast); min-height: 154px; }
+  .inv__cta-cell:hover { background: var(--ua-tint); border-color: var(--ua-light); }
+  .inv__cta-cell i { font-size: 24px; color: var(--ua-blue); }
+  .inv__cta-cell span { font-size: 12px; font-weight: 700; color: var(--ua-blue); }
+
+  /* ── S10 CTA ── */
+  .cta-band { padding: 60px 0; background: var(--ua-blue); text-align: center; }
+  .cta-band h2 { font-family: 'Nunito', sans-serif; font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+  .cta-band p  { font-size: 14px; color: rgba(255,255,255,0.82); margin-bottom: 28px; max-width: 440px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+  .cta-band__btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  .footer { background: var(--ua-dark); padding: 48px 0 24px; }
+  .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+  .footer__brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; text-decoration: none; }
+  .footer__logo { width: 32px; height: 32px; background: var(--ua-blue); border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+  .footer__logo span { color: #fff; font-size: 10px; font-weight: 800; font-family: 'Nunito', sans-serif; }
+  .footer__brand-name strong { display: block; color: #fff; font-size: 11px; font-weight: 700; }
+  .footer__brand-name small  { color: #A8C4E0; font-size: 9px; }
+  .footer__desc { font-size: 11px; color: #A8C4E0; line-height: 1.7; max-width: 220px; }
+  .footer__col-title { color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; margin-bottom: 12px; font-family: 'Nunito', sans-serif; }
+  .footer__links { display: flex; flex-direction: column; gap: 7px; }
+  .footer__links a { color: #A8C4E0; font-size: 11px; text-decoration: none; transition: color var(--dur-fast); display: flex; align-items: center; gap: 5px; }
+  .footer__links a:hover { color: #fff; }
+  .footer__bottom { border-top: 0.5px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .footer__copy { color: #4A6A8A; font-size: 10px; }
+  .footer__url  { color: #4A6A8A; font-size: 10px; text-decoration: none; transition: color var(--dur-fast); }
+  .footer__url:hover { color: var(--ua-light); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="container navbar__inner">
+    <a href="#" class="navbar__brand">
+      <div class="navbar__logo"><span>UA</span></div>
+      <div class="navbar__name">
+        <strong>CIENCIA ABIERTA</strong>
+        <small>Universidad de Antofagasta</small>
+      </div>
+    </a>
+    <nav class="navbar__nav">
+      <a href="#inicio" class="navbar__link active">Inicio</a>
+      <a href="#quienes" class="navbar__link">¿Quiénes somos? <i class="ti ti-chevron-down" style="font-size:10px;"></i></a>
+      <a href="#repositorios" class="navbar__link">Repositorios <i class="ti ti-chevron-down" style="font-size:10px;"></i></a>
+      <a href="#herramientas" class="navbar__link">Herramientas</a>
+      <a href="#noticias" class="navbar__link">Noticias</a>
+      <a href="#investigadores" class="navbar__link">Conoce tu investigador</a>
+    </nav>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     S1 — HERO
+════════════════════════════════════════════ -->
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero__inner">
+      <div class="reveal-left">
+        <div class="hero__tags">
+          <span class="tag tag--blue">Open Science</span>
+          <span class="tag tag--green">Open Data</span>
+          <span class="tag tag--amber">Acceso Abierto</span>
+        </div>
+        <h1 class="hero__h1">Unidad de<br>Ciencia Abierta</h1>
+        <p class="hero__sub">Universidad de Antofagasta</p>
+        <p class="hero__desc">Fomentamos la adopción de prácticas de Open Research y Open Data, instaurando una cultura de ciencia abierta que favorece la divulgación del conocimiento científico a la comunidad universitaria y al entorno.</p>
+        <div class="hero__btns">
+          <a href="#quienes" class="btn btn--primary"><i class="ti ti-compass"></i> Explorar recursos</a>
+          <a href="#fair" class="btn btn--ghost-dark"><i class="ti ti-player-play"></i> ¿Qué es ciencia abierta?</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="hero__img">
+          <i class="ti ti-photo"></i>
+          <span>IMAGEN HERO<br>Laboratorio / Investigadores UA<br>1200 × 700 px</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="hero__stats stagger">
+      <div class="hero__stat reveal">
+        <strong>+120</strong>
+        <span>Investigadores activos</span>
+      </div>
+      <div class="hero__stat reveal">
+        <strong>5 Fac.</strong>
+        <span>Facultades cubiertas</span>
+      </div>
+      <div class="hero__stat reveal">
+        <strong>FAIR</strong>
+        <span>Estándar de datos abiertos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S2 — QUÉ ES CIENCIA ABIERTA
+════════════════════════════════════════════ -->
+<section class="que-es" id="quienes">
+  <div class="container">
+    <div class="que-es__grid">
+      <div class="reveal-left">
+        <div class="sh">
+          <div class="accent-line"></div>
+          <h2>¿Qué es la<br>Ciencia Abierta?</h2>
+        </div>
+        <p style="font-size:14px; color:var(--muted); line-height:1.8; margin-bottom:16px;">La Ciencia Abierta es el movimiento que busca la <strong style="color:var(--ua-dark);">apertura de la investigación científica</strong> —métodos, instrumentos, datos— para beneficio de toda la sociedad. Se presenta como un medio capaz de articular y dinamizar las políticas de ciencia, tecnología e innovación.</p>
+        <div class="que-es__quote">"Un medio capaz de articular y dinamizar las políticas de ciencia, tecnología e Innovación en beneficio de toda la sociedad."</div>
+        <a href="#" class="btn btn--outline btn--sm"><i class="ti ti-arrow-right"></i> Conocer más</a>
+      </div>
+      <div class="stagger">
+        <div class="que-es__pillars">
+          <div class="pillar reveal" style="background:#E6F1FB;">
+            <i class="ti ti-search" style="color:var(--ua-blue);"></i>
+            <div class="pillar__title" style="color:#0C447C;">Conocimiento científico</div>
+            <div class="pillar__desc" style="color:#185FA5;">Aumenta la colaboración e intercambio abierto entre disciplinas</div>
+          </div>
+          <div class="pillar reveal" style="background:#E1F5EE;">
+            <i class="ti ti-building" style="color:#0F6E56;"></i>
+            <div class="pillar__title" style="color:#085041;">Infraestructuras abiertas</div>
+            <div class="pillar__desc" style="color:#0F6E56;">Plataformas que facilitan el acceso al conocimiento</div>
+          </div>
+          <div class="pillar reveal" style="background:#FAEEDA;">
+            <i class="ti ti-exchange" style="color:#BA7517;"></i>
+            <div class="pillar__title" style="color:#633806;">Diálogo con otros sistemas</div>
+            <div class="pillar__desc" style="color:#854F0B;">Reconoce la riqueza de distintos sistemas de conocimiento</div>
+          </div>
+          <div class="pillar reveal" style="background:#EEEDFE;">
+            <i class="ti ti-users" style="color:#534AB7;"></i>
+            <div class="pillar__title" style="color:#3C3489;">Participación social</div>
+            <div class="pillar__desc" style="color:#534AB7;">Más allá de la comunidad científica tradicional</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S3 — MISIÓN Y VISIÓN
+════════════════════════════════════════════ -->
+<section class="mv" id="quienes-mv">
+  <div class="container">
+    <div class="sh reveal">
+      <div class="accent-line"></div>
+      <h2>Misión y Visión</h2>
+      <p>Los principios que guían la Unidad de Ciencia Abierta de la Universidad de Antofagasta</p>
+    </div>
+    <div class="mv__grid stagger">
+      <div class="mv__card reveal">
+        <div class="mv__icon-row">
+          <div class="mv__icon" style="background:var(--ua-blue);"><i class="ti ti-target"></i></div>
+          <h3 class="mv__title">Misión</h3>
+        </div>
+        <p class="mv__body">Fomentar, desde la Unidad de Ciencia Abierta, la adopción de las prácticas de <strong>Open Research</strong> y <strong>Open Data</strong>, así como instaurar una cultura de ciencia abierta en la institución, la cual favorezca la divulgación del conocimiento científico generado a la comunidad universitaria y al entorno.</p>
+      </div>
+      <div class="mv__card reveal">
+        <div class="mv__icon-row">
+          <div class="mv__icon" style="background:var(--ua-dark);"><i class="ti ti-eye"></i></div>
+          <h3 class="mv__title">Visión</h3>
+        </div>
+        <p class="mv__body">Instaurar una cultura de ciencia abierta en la institución, la cual <strong>genere acciones colaborativas</strong> entre las distintas disciplinas y potencie las actividades con el entorno.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S4 — PRINCIPIOS FAIR
+════════════════════════════════════════════ -->
+<section class="fair" id="fair">
+  <div class="container">
+    <div class="sh sh--light reveal">
+      <div class="accent-line accent-line--light"></div>
+      <h2>Principios FAIR</h2>
+      <p>Cuatro principios fundamentales para maximizar el valor de los datos de investigación y publicaciones científicas. En español: <strong style="color:#fff;">Encontrable, Accesible, Interoperable y Reutilizable.</strong></p>
+    </div>
+    <div class="fair__grid stagger">
+      <div class="fair-card reveal" style="border-top:3px solid #378ADD;">
+        <div class="fair-card__icon" style="background:var(--ua-blue);"><i class="ti ti-search"></i></div>
+        <div class="fair-card__letter">F</div>
+        <div class="fair-card__label" style="color:#4A8FE8;">Encontrable</div>
+        <p class="fair-card__desc">Los datos deben ser fáciles de encontrar por humanos y computadoras, con metadatos ricos e identificadores persistentes.</p>
+      </div>
+      <div class="fair-card reveal" style="border-top:3px solid #1D9E75;">
+        <div class="fair-card__icon" style="background:#0F6E56;"><i class="ti ti-lock-open"></i></div>
+        <div class="fair-card__letter">A</div>
+        <div class="fair-card__label" style="color:#5DCAA5;">Accesible</div>
+        <p class="fair-card__desc">Una vez encontrados, los datos deben ser recuperables mediante protocolos estandarizados, abiertos y libres.</p>
+      </div>
+      <div class="fair-card reveal" style="border-top:3px solid #BA7517;">
+        <div class="fair-card__icon" style="background:#854F0B;"><i class="ti ti-settings-2"></i></div>
+        <div class="fair-card__letter">I</div>
+        <div class="fair-card__label" style="color:#EF9F27;">Interoperable</div>
+        <p class="fair-card__desc">Los datos deben integrarse con otros y ser compatibles con distintas aplicaciones y flujos de trabajo de investigación.</p>
+      </div>
+      <div class="fair-card reveal" style="border-top:3px solid #534AB7;">
+        <div class="fair-card__icon" style="background:#3C3489;"><i class="ti ti-recycle"></i></div>
+        <div class="fair-card__letter">R</div>
+        <div class="fair-card__label" style="color:#AFA9EC;">Reutilizable</div>
+        <p class="fair-card__desc">Los metadatos deben describir bien los datos para que puedan replicarse y combinarse en distintos contextos y disciplinas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S5 — ¿EN QUÉ TRABAJAMOS?
+════════════════════════════════════════════ -->
+<section class="works" id="repositorios">
+  <div class="container">
+    <div class="sh reveal">
+      <div class="accent-line"></div>
+      <h2>¿En qué trabajamos?</h2>
+      <p>La Unidad orienta su gestión en tres ejes estratégicos que dan respuesta a las necesidades de los investigadores de la UA.</p>
+    </div>
+    <div class="works__grid stagger">
+      <div class="card reveal">
+        <div class="card__thumb card__thumb--ph"><i class="ti ti-book" style="font-size:36px;"></i><span style="font-size:10px; font-weight:600;">IMAGEN — Revistas Científicas</span></div>
+        <div class="card__body">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <div style="width:30px; height:30px; background:var(--ua-tint); border-radius:6px; display:flex; align-items:center; justify-content:center;"><i class="ti ti-book" style="color:var(--ua-blue); font-size:14px;"></i></div>
+            <h3 class="card__title" style="margin:0;">Revistas científicas</h3>
+          </div>
+          <p class="card__desc">Apoyo en la gestión, indexación y visibilidad de las revistas científicas de la UA en plataformas de acceso abierto internacionales.</p>
+          <a href="#" class="card__link" style="margin-top:12px;">Conocer más <i class="ti ti-arrow-right" style="font-size:11px;"></i></a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card__thumb" style="background:var(--ua-mid); color:rgba(255,255,255,0.25); font-size:11px; font-weight:600; flex-direction:column; gap:6px;"><i class="ti ti-database" style="font-size:36px;"></i><span>IMAGEN — Repositorio</span></div>
+        <div class="card__body">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <div style="width:30px; height:30px; background:var(--ua-tint); border-radius:6px; display:flex; align-items:center; justify-content:center;"><i class="ti ti-server" style="color:var(--ua-blue); font-size:14px;"></i></div>
+            <h3 class="card__title" style="margin:0;">Repositorio institucional</h3>
+          </div>
+          <p class="card__desc">Plataforma de depósito y preservación digital de la producción científica UA, con metadatos estandarizados bajo principios FAIR.</p>
+          <a href="#" class="card__link" style="margin-top:12px;">Acceder al repositorio <i class="ti ti-external-link" style="font-size:11px;"></i></a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card__thumb" style="background:var(--ua-dark); color:rgba(255,255,255,0.25); font-size:11px; font-weight:600; flex-direction:column; gap:6px;"><i class="ti ti-user-star" style="font-size:36px;"></i><span>IMAGEN — Investigadores UA</span></div>
+        <div class="card__body">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <div style="width:30px; height:30px; background:var(--ua-tint); border-radius:6px; display:flex; align-items:center; justify-content:center;"><i class="ti ti-chart-bar" style="color:var(--ua-blue); font-size:14px;"></i></div>
+            <h3 class="card__title" style="margin:0;">Visibilidad del investigador</h3>
+          </div>
+          <p class="card__desc">Sistema de perfil y métricas para investigadores UA, integrando ORCID, Web of Science y plataformas internacionales.</p>
+          <a href="#" class="card__link" style="margin-top:12px;">Ver investigadores <i class="ti ti-arrow-right" style="font-size:11px;"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S6 — RUTAS DE PUBLICACIÓN
+════════════════════════════════════════════ -->
+<section class="routes">
+  <div class="container">
+    <div class="sh reveal">
+      <div class="accent-line"></div>
+      <h2>Rutas de publicación</h2>
+      <p>Las rutas de Acceso Abierto describen las formas en que los investigadores pueden publicar su trabajo disponible de forma libre y sin restricciones.</p>
+    </div>
+    <div class="routes__grid stagger">
+      <div class="route-card reveal" style="border-top:3px solid #888780;">
+        <div class="route-card__title" style="color:#444441;">Ruta Bronce</div>
+        <p class="route-card__desc">La editorial define y otorga la licencia de acceso abierto al artículo publicado.</p>
+        <button class="route-card__btn" style="background:#888780;">Ver más</button>
+      </div>
+      <div class="route-card reveal" style="border-top:3px solid #3B6D11;">
+        <div class="route-card__title" style="color:#27500A;">Ruta Verde</div>
+        <p class="route-card__desc">Autoarchivo en repositorio institucional tras período de embargo editorial.</p>
+        <button class="route-card__btn" style="background:#3B6D11;">Ver más</button>
+      </div>
+      <div class="route-card reveal" style="border-top:3px solid #BA7517;">
+        <div class="route-card__title" style="color:#633806;">Ruta Dorada</div>
+        <p class="route-card__desc">Publicación inmediata en revista de acceso abierto con pago de APCs.</p>
+        <button class="route-card__btn" style="background:#BA7517;">Ver más</button>
+      </div>
+      <div class="route-card reveal" style="border-top:3px solid #993556;">
+        <div class="route-card__title" style="color:#72243E;">Ruta Híbrida</div>
+        <p class="route-card__desc">Artículo en acceso abierto publicado dentro de una revista de acceso cerrado.</p>
+        <button class="route-card__btn" style="background:#993556;">Ver más</button>
+      </div>
+      <div class="route-card reveal" style="border-top:3px solid #0F6E56;">
+        <div class="route-card__title" style="color:#085041;">Ruta Diamante</div>
+        <p class="route-card__desc">Publicación abierta sin costo para el autor ni para el lector.</p>
+        <button class="route-card__btn" style="background:#0F6E56;">Ver más</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S7 — HERRAMIENTAS
+════════════════════════════════════════════ -->
+<section class="tools" id="herramientas">
+  <div class="container">
+    <div class="sh reveal">
+      <div class="accent-line"></div>
+      <h2>Herramientas para investigadores</h2>
+      <p>Recursos y plataformas disponibles para la comunidad investigadora de la UA.</p>
+    </div>
+    <div class="tools__grid stagger">
+      <div class="tool-card reveal">
+        <div class="tool-card__icon" style="background:#E6F1FB;"><i class="ti ti-id-badge" style="color:var(--ua-blue);"></i></div>
+        <div>
+          <div class="tool-card__title">ORCID iD</div>
+          <p class="tool-card__desc">Identifica tu producción científica con un código único y permanente de investigador internacional.</p>
+          <a href="#" class="tool-card__link">Registrarse <i class="ti ti-external-link" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-card__icon" style="background:#E1F5EE;"><i class="ti ti-license" style="color:#0F6E56;"></i></div>
+        <div>
+          <div class="tool-card__title">Licencias Creative Commons</div>
+          <p class="tool-card__desc">Elige la licencia CC adecuada para tu obra y define los términos de uso y distribución.</p>
+          <a href="#" class="tool-card__link">Elegir licencia <i class="ti ti-arrow-right" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-card__icon" style="background:#FAEEDA;"><i class="ti ti-file-description" style="color:#BA7517;"></i></div>
+        <div>
+          <div class="tool-card__title">Manuales y documentos</div>
+          <p class="tool-card__desc">Guías, políticas y documentación sobre ciencia abierta para la comunidad UA.</p>
+          <a href="#" class="tool-card__link">Ver documentos <i class="ti ti-arrow-right" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-card__icon" style="background:#EEEDFE;"><i class="ti ti-building-bank" style="color:#534AB7;"></i></div>
+        <div>
+          <div class="tool-card__title">Política ANID</div>
+          <p class="tool-card__desc">Conoce los requisitos de acceso abierto para proyectos con financiamiento ANID.</p>
+          <a href="#" class="tool-card__link">Ver política <i class="ti ti-external-link" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-card__icon" style="background:#FAECE7;"><i class="ti ti-share" style="color:#993C1D;"></i></div>
+        <div>
+          <div class="tool-card__title">Datos abiertos</div>
+          <p class="tool-card__desc">Impulsa el uso compartido de los datos de investigación bajo los principios FAIR.</p>
+          <a href="#" class="tool-card__link">Conocer más <i class="ti ti-arrow-right" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-card__icon" style="background:#FBEAF0;"><i class="ti ti-world" style="color:#993556;"></i></div>
+        <div>
+          <div class="tool-card__title">Más sobre ciencia abierta</div>
+          <p class="tool-card__desc">Plataformas, documentos, guías y sitios de referencia internacional sobre Open Science.</p>
+          <a href="#" class="tool-card__link">Ver recursos <i class="ti ti-arrow-right" style="font-size:10px;"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S8 — NOTICIAS
+════════════════════════════════════════════ -->
+<section class="news" id="noticias">
+  <div class="container">
+    <div class="news__header reveal">
+      <div>
+        <div class="accent-line"></div>
+        <h2 style="font-family:'Nunito',sans-serif; font-size:26px; font-weight:800; color:var(--ua-dark);">Noticias y actividades</h2>
+      </div>
+      <a href="noticias.html" class="btn btn--outline btn--sm"><i class="ti ti-arrow-right"></i> Ver todas las noticias</a>
+    </div>
+    <div class="news__grid">
+      <div class="news__featured reveal">
+        <div class="news__feat-thumb"><i class="ti ti-news"></i></div>
+        <div class="news__feat-body">
+          <span class="tag tag--amber">Evento</span>
+          <h3 class="news__feat-title">Semana Internacional del Acceso Abierto 2024 — UA se suma a la celebración global</h3>
+          <p class="news__feat-desc">La Universidad de Antofagasta se une a la celebración anual promovida por la SPARC, con actividades de capacitación, charlas abiertas y la presentación del nuevo repositorio institucional para la comunidad UA.</p>
+          <div class="news__feat-meta">
+            <span><i class="ti ti-calendar" style="font-size:12px;"></i> 21 oct 2024</span>
+            <span><i class="ti ti-eye" style="font-size:12px;"></i> 284 vistas</span>
+            <span><i class="ti ti-clock" style="font-size:12px;"></i> 4 min lectura</span>
+          </div>
+          <a href="#" class="card__link">Leer noticia completa <i class="ti ti-arrow-right" style="font-size:11px;"></i></a>
+        </div>
+      </div>
+      <div class="news__side stagger">
+        <div class="news__mini reveal">
+          <div class="news__mini-thumb" style="background:var(--ua-mid);"><i class="ti ti-database"></i></div>
+          <div>
+            <span class="tag tag--purple" style="font-size:9px;">Repositorio</span>
+            <div class="news__mini-title">Repositorio institucional de datos UA: primeros pasos</div>
+            <div class="news__mini-date"><i class="ti ti-calendar" style="font-size:10px;"></i> 15 oct 2024</div>
+          </div>
+        </div>
+        <div class="news__mini reveal">
+          <div class="news__mini-thumb" style="background:var(--ua-dark);"><i class="ti ti-id-badge"></i></div>
+          <div>
+            <span class="tag tag--pink" style="font-size:9px;">ORCID</span>
+            <div class="news__mini-title">Taller: registra y conecta tu ORCID iD como investigador UA</div>
+            <div class="news__mini-date"><i class="ti ti-calendar" style="font-size:10px;"></i> 10 oct 2024</div>
+          </div>
+        </div>
+        <div class="news__mini reveal">
+          <div class="news__mini-thumb" style="background:#0C447C;"><i class="ti ti-file-certificate"></i></div>
+          <div>
+            <span class="tag tag--coral" style="font-size:9px;">Política ANID</span>
+            <div class="news__mini-title">Nueva política de acceso abierto ANID: lo que debes saber</div>
+            <div class="news__mini-date"><i class="ti ti-calendar" style="font-size:10px;"></i> 3 oct 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S9 — CONOCE TU INVESTIGADOR
+════════════════════════════════════════════ -->
+<section class="inv" id="investigadores">
+  <div class="container">
+    <div class="inv__grid-outer">
+      <div class="reveal-left">
+        <div class="sh">
+          <div class="accent-line"></div>
+          <h2>Conoce a tu investigador</h2>
+          <p>Descubre la productividad científica de los investigadores de la Universidad de Antofagasta: publicaciones, proyectos, métricas y perfil en plataformas internacionales.</p>
+        </div>
+        <a href="#" class="btn btn--primary"><i class="ti ti-users"></i> Ver investigadores</a>
+      </div>
+      <div class="inv__cards stagger">
+        <div class="inv-card reveal">
+          <div class="inv-card__photo" style="background:var(--ua-blue);"><i class="ti ti-user" style="font-size:32px; color:rgba(255,255,255,0.3);"></i></div>
+          <div class="inv-card__body">
+            <div class="inv-card__name">Dr. [Nombre Apellido]</div>
+            <div class="inv-card__fac">Facultad de Ciencias Básicas</div>
+            <a href="#" class="inv-card__orcid"><i class="ti ti-id-badge" style="font-size:11px;"></i> ORCID</a>
+          </div>
+        </div>
+        <div class="inv-card reveal">
+          <div class="inv-card__photo" style="background:var(--ua-mid);"><i class="ti ti-user" style="font-size:32px; color:rgba(255,255,255,0.3);"></i></div>
+          <div class="inv-card__body">
+            <div class="inv-card__name">Dra. [Nombre Apellido]</div>
+            <div class="inv-card__fac">Facultad de Ingeniería</div>
+            <a href="#" class="inv-card__orcid"><i class="ti ti-id-badge" style="font-size:11px;"></i> ORCID</a>
+          </div>
+        </div>
+        <div class="inv-card reveal">
+          <div class="inv-card__photo" style="background:var(--ua-dark);"><i class="ti ti-user" style="font-size:32px; color:rgba(255,255,255,0.3);"></i></div>
+          <div class="inv-card__body">
+            <div class="inv-card__name">Dr. [Nombre Apellido]</div>
+            <div class="inv-card__fac">Fac. Ciencias del Mar</div>
+            <a href="#" class="inv-card__orcid"><i class="ti ti-id-badge" style="font-size:11px;"></i> ORCID</a>
+          </div>
+        </div>
+        <div class="inv__cta-cell reveal">
+          <i class="ti ti-arrow-right"></i>
+          <span>Ver todos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S10 — CTA CONTACTO
+════════════════════════════════════════════ -->
+<section class="cta-band">
+  <div class="container reveal">
+    <h2>¿Tienes dudas sobre ciencia abierta?</h2>
+    <p>Nuestro equipo está disponible para orientarte en publicación, datos de investigación, ORCID y más.</p>
+    <div class="cta-band__btns">
+      <a href="mailto:biblioteca@uantof.cl" class="btn btn--white"><i class="ti ti-mail"></i> Contáctanos</a>
+      <a href="#" class="btn btn--ghost-dark"><i class="ti ti-calendar-event"></i> Agendar asesoría</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a href="#" class="footer__brand">
+          <div class="footer__logo"><span>UA</span></div>
+          <div class="footer__brand-name">
+            <strong>Ciencia Abierta UA</strong>
+            <small>Universidad de Antofagasta</small>
+          </div>
+        </a>
+        <p class="footer__desc">Unidad adscrita a la Vicerrectoría de Investigación, Innovación y Postgrado. Av. Angamos 601, Antofagasta, Chile.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Navegación</div>
+        <div class="footer__links">
+          <a href="#inicio"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Inicio</a>
+          <a href="#quienes"><i class="ti ti-chevron-right" style="font-size:10px;"></i> ¿Quiénes somos?</a>
+          <a href="#repositorios"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Repositorios</a>
+          <a href="#herramientas"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Herramientas</a>
+          <a href="#noticias"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Noticias</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Recursos</div>
+        <div class="footer__links">
+          <a href="#"><i class="ti ti-chevron-right" style="font-size:10px;"></i> ORCID iD</a>
+          <a href="#"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Licencias CC</a>
+          <a href="#"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Política ANID</a>
+          <a href="#"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Manuales</a>
+          <a href="#"><i class="ti ti-chevron-right" style="font-size:10px;"></i> Datos abiertos</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Contacto</div>
+        <div class="footer__links">
+          <a href="mailto:biblioteca@uantof.cl"><i class="ti ti-mail" style="font-size:12px;"></i> biblioteca@uantof.cl</a>
+          <a href="#"><i class="ti ti-map-pin" style="font-size:12px;"></i> Av. Angamos 601, Antofagasta</a>
+          <a href="tel:+56526371740"><i class="ti ti-phone" style="font-size:12px;"></i> (55) 2 637174</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span class="footer__copy">© 2024 Universidad de Antofagasta — Unidad de Ciencia Abierta</span>
+      <a href="https://uantof.cl" class="footer__url" target="_blank">uantof.cl</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const parent = el.closest('.stagger');
+        if (parent) {
+          const siblings = Array.from(parent.querySelectorAll('.reveal, [class*="reveal"]'));
+          const idx = siblings.indexOf(el);
+          setTimeout(() => el.classList.add('is-visible'), idx * 110);
+        } else {
+          el.classList.add('is-visible');
+        }
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
